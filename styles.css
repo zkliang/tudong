@@ -435,6 +435,12 @@ img { max-width: 100%; height: auto; }
 .check-field .check { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--signal); cursor: pointer; }
 .check-field .check-label { font-size: 14px; font-weight: 700; cursor: pointer; }
 .check-field .check-hint { flex: 0 0 100%; padding-left: 28px; font-size: 12px; color: #4a4636; }
+.coffee-tip { max-width: 620px; font-size: 13px; }
+.coffee-tip summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.coffee-tip summary .text-soft { font-weight: 400; }
+.coffee-qr { margin-top: 6px; border: 2px solid var(--line); background: var(--card); padding: 14px; }
+.coffee-qr img { display: block; width: 300px; max-width: 100%; height: auto; border-radius: 6px; }
+.coffee-qr p { margin-top: 10px; font-size: 12px; color: var(--ink-soft); }
 .aside-note { margin-top: 32px; border: 2px solid var(--ink); background: var(--lime); padding: 18px; max-width: 620px; font-size: 13px; }
 .aside-note h2 { font-family: var(--font-display); font-size: 17px; font-weight: 900; margin-bottom: 8px; }
 .aside-note li { margin-top: 4px; }
