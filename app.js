@@ -500,6 +500,13 @@
           <span class="check-label">请站长喝咖啡 *</span>
           <span class="check-hint">勾一下就行，咖啡先记账上。不勾不给生成。</span>
         </label>
+        <details class="coffee-tip">
+          <summary>真想请，扫这里 <span class="text-soft">（微信支付 · 自愿）</span></summary>
+          <div class="coffee-qr">
+            <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
+            <p>咖啡先记账上，扫码纯属自愿，不影响投稿。</p>
+          </div>
+        </details>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传；草稿只存本机，发给谁由你决定</span></div>
       </form>
