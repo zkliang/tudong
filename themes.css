@@ -1,0 +1,69 @@
+/* 两套主题：默认浅色 + 深色。共用版式与文案，深色仅覆盖配色变量与少量文字对比。
+   切换只改 body[data-theme] 与 CSS 变量，不重建 DOM，不引入任何请求。 */
+
+/* ---------- 主题切换器 ---------- */
+.theme-switch { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; flex-shrink: 0; }
+.swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch[aria-pressed="true"] { transform: scale(1.1); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.swatch-light { background: #f4f1e8; }
+.swatch-dark { background: #10131a; }
+
+/* ---------- 默认：新粗野浅色（分类强调色，替代内联样式） ---------- */
+.domain-card:nth-child(6n+1) { --accent: #c8342a; }
+.domain-card:nth-child(6n+2) { --accent: #2b5cff; }
+.domain-card:nth-child(6n+3) { --accent: #0f9d58; }
+.domain-card:nth-child(6n+4) { --accent: #b8860b; }
+.domain-card:nth-child(6n+5) { --accent: #7c5cff; }
+.domain-card:nth-child(6n+6) { --accent: #d63384; }
+
+:root {
+  --on-accent: #fff;
+  --invert-bg: var(--ink);
+  --invert-fg: var(--paper);
+  --invert-accent: var(--lime);
+  --oath-line: rgba(244, 241, 232, .35);
+  --hero-deco-color: rgba(226, 72, 61, .4);
+}
+.btn-signal, .btn-electric, .domain-no { color: var(--on-accent); }
+.section-ink, .manifesto-box { background: var(--invert-bg); color: var(--invert-fg); }
+.oath li { border-color: var(--oath-line); color: var(--invert-accent); }
+.report-grid dt, .text-lime { color: var(--invert-accent); }
+.hero-deco { border-color: var(--hero-deco-color); }
+
+/* ---------- 深色：同一版式的夜间配色 ---------- */
+body[data-theme="dark"] {
+  --paper: #10131a;
+  --paper-deep: #171c26;
+  --card: #1b212d;
+  --ink: #f2efe6;
+  --ink-soft: #a3aab9;
+  --line: #3a4254;
+  --signal: #ff6b5f;
+  --lime: #d8ff4f;
+  --electric: #2b5cff;
+  --invert-bg: #0b0d12;
+  --invert-fg: #f2efe6;
+  --invert-accent: #d8ff4f;
+  --oath-line: rgba(244, 241, 232, .35);
+  --hero-deco-color: rgba(255, 107, 95, .45);
+}
+/* 深色模式下珊瑚红按钮改用深色文字，避免白字压亮红 */
+body[data-theme="dark"] .btn-signal { color: #10131a; }
+/* 荧光绿底色上的文字改用深色，保证对比度 */
+body[data-theme="dark"] .marquee,
+body[data-theme="dark"] .brand-mark,
+body[data-theme="dark"] .btn-lime,
+body[data-theme="dark"] .bookmark-btn,
+body[data-theme="dark"] .site-nav a[aria-current="page"] { color: #10131a; }
+/* 深色背景下的荧光绿高亮改为半透明珊瑚色，避免浅字压亮底 */
+body[data-theme="dark"] .marker::after { background: rgba(255, 107, 95, .45); }
+body[data-theme="dark"] .invert { background: var(--invert-bg); color: var(--lime); }
