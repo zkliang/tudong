@@ -1,10 +1,9 @@
 /* 访问统计 · 百度统计（只数聚合访问量，不做用户画像、不用于推荐或广告定向）
-   启用：在百度统计后台为 https://hole.freenav.net 新建站点，
-        把生成代码里 hm.js? 后面那串 32 位 ID 填进下面的 baiduId。
-   留空 = 不加载任何第三方脚本、不写任何 Cookie。
+   已启用：站点 ID 为 https://hole.freenav.net/ 在百度统计后台新建站点时生成。
    上报内容：页面访问量（PV）与「前往站点」点击事件（只记所属洞、手动/自动、外链/内置，不记站点 id）。
-   不主动上报任何个人身份信息；网页里的外链均带 noreferrer，跳转时不发送来源页地址。 */
-window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '' };
+   不主动上报任何个人身份信息；网页里的外链均带 noreferrer，跳转时不发送来源页地址。
+   把 baiduId 清空即可完全停用，页面不再加载任何第三方脚本、不写统计 Cookie。 */
+window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '1ae6acf2fc4c5e43cf74268acd09b80e' };
 
 (function () {
   var cfg = window.UB_ANALYTICS || {};
