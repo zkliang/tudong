@@ -1,4 +1,4 @@
-/* 批量生成 252 个单站静态详情页 s/<id>/index.html 与 sitemap.xml
+/* 批量生成 251 个单站静态详情页 s/<id>/index.html 与 sitemap.xml
    用法：node build-site-pages.mjs
    数据只来自 sites.js 的 UB_DATA；产出纯静态 HTML，零 JS、零外部请求。
    改 sites.js 后需依次跑本脚本与 build-sites-page.mjs。 */

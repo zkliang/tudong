@@ -1,4 +1,4 @@
-/* 站点库 · 6 个兔洞，252 个实测可访问站点（外链 244 + 内置 8，中文向站占比过半）。
+/* 站点库 · 6 个兔洞，251 个实测可访问站点（外链 243 + 内置 8，中文向站占比过半）。
    CATEGORIES 是后台细分类，只用于分散抽样与徽章配色，前台不展示清单；
    扩充只需按同样格式往 SITES 里加一行；url 为空且 builtin 非空表示内置小页。
    新分类必须同时加进某个 HOLES.cats，否则抽样会落错洞。
@@ -268,7 +268,6 @@ window.UB_DATA = {
     { id: 'allhistory', name: '全历史', url: 'https://www.allhistory.com/', category: 'history', blurb: '把历史人物、事件、著作连成一张关系图的中文网站，点谁都能再点出一片。', why: '本来只想查一个年份，半小时后还在顺着线往下走。', uselessLevel: 3, builtin: null },
     { id: 'ageeye', name: '观沧海', url: 'https://www.ageeye.cn/', category: 'history', blurb: '用地图讲中文历史的地方，古地名、疆界、行军路线都叠在底图上。', why: '同一场仗换到地图上看，突然就懂了课本那句话。', uselessLevel: 4, builtin: null },
     { id: 'zgbk', name: '中国大百科全书网络版', url: 'https://www.zgbk.com/', category: 'trivia', blurb: '把整套大百科搬成可检索的网页，条目短、准、不带情绪。', why: '随便搜一个日常词，会发现它的来历比想象中长。', uselessLevel: 3, builtin: null },
-    { id: 'guoxuedashi', name: '国学大师', url: 'https://www.guoxuedashi.net/', category: 'history', blurb: '界面像上世纪的中文古籍与字典集成站，书多到不像一个人能维护的。', why: '一个丑得坦荡的网站，装的东西却比很多漂亮产品都多。', uselessLevel: 4, builtin: null },
     { id: 'typhoon', name: '中央气象台台风网', url: 'https://typhoon.nmc.cn/', category: 'weather', blurb: '实时台风路径图，能看到每一场风从哪来、往哪去、拐过几次弯。', why: '把「明天有风」变成一条正在海面上走的线。', uselessLevel: 3, builtin: null },
     { id: 'tianditu', name: '天地图', url: 'https://www.tianditu.gov.cn/', category: 'weather', blurb: '官方的中文地图服务，影像、地形、地名一层层叠着看。', why: '不用登录、没有推荐，就是一张能一直放大下去的地图。', uselessLevel: 3, builtin: null },
     { id: 'sp2000', name: '物种2000中国节点', url: 'http://www.sp2000.org.cn/', category: 'animal', blurb: '中国生物物种名录，把境内已知物种一条条列成可查的目录。', why: '搜一个常见名字，发现它底下还分着几十个从没听过的种。', uselessLevel: 4, builtin: null },
