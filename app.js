@@ -141,9 +141,9 @@
     fav: cleanRecords(readStore(KEYS.fav, [], 'array'), validRef),
     sub: cleanRecords(readStore(KEYS.sub, [], 'array'), (x) => validRef(x) && typeof x.name === 'string' && typeof x.url === 'string'),
     hist: cleanRecords(readStore(KEYS.hist, [], 'array'), validRef),
-    auto: readStore(KEYS.auto, true)
+    auto: readStore(KEYS.auto, false)
   };
-  if (typeof state.auto !== 'boolean') state.auto = true;
+  if (typeof state.auto !== 'boolean') state.auto = false;
   const TITLE = '兔洞 · GO一下，带你逃出信息茧房';
   const main = $('#main');
   // 预览面板回写可能注入编辑器属性和固定内联字号，保存首屏时先净化，避免污染运行时
@@ -208,9 +208,10 @@
 
   function shareSite(site, missing = false) {
     if (missing) { toast('这个角落已经不在了'); return; }
+    const base = location.href.split(/[?#]/)[0];
     const text = site
-      ? `我在「兔洞」撞见一个角落：${site.name}——${site.blurb} 原来还有这种东西（未知度 ${site.uselessLevel}/5），你也来试试？\n${location.href}`
-      : `「GO一下，带你逃出信息茧房，随机打开一个未知网站。」来「兔洞」，落地才发现：原来还有这种东西。${location.href}`;
+      ? `我在「兔洞」抽到了 ${site.name}——${site.blurb} 原来还有这种东西，点开就是这张卡：\n${base}#/random?site=${encodeURIComponent(site.id)}`
+      : `「GO一下，带你逃出信息茧房，随机打开一个未知网站。」来「兔洞」，落地才发现：原来还有这种东西。${base}`;
     copyText(text).then((ok) => toast(ok ? '分享文案已复制' : manualCopyHint()));
   }
 
@@ -274,10 +275,14 @@
 
   /* ---------- 视图：往下掉 ---------- */
   function renderRandom(params) {
+    // 分享直达：#/random?site=<id> 直接渲染那张卡，不抽卡、不计时、不写抽卡历史
+    const sharedSite = SITES.find((s) => s.id === params.get('site')) || null;
+    let isShared = !!sharedSite;
     // 兼容旧 ?cat= 链接，统一映射到所属兔洞；前台只认 6 个洞
     const legacyCat = CATEGORIES.find((c) => c.key === params.get('cat'));
     const hole = HOLES.find((h) => h.key === params.get('hole'))
       || (legacyCat ? HOLES.find((h) => h.cats.includes(legacyCat.key)) : null)
+      || (sharedSite ? HOLES.find((h) => h.cats.includes(sharedSite.category)) : null)
       || null;
     const pool = hole ? SITES.filter((s) => hole.cats.includes(s.category)) : SITES;
     // 冷却窗口：最近 24 次摇过的站（随池子缩小）+ 最近 5 次的同域站点
@@ -302,7 +307,8 @@
     let phase = 'spinning';
     let countdown = 5;
     let autoFired = false;
-    let auto = state.auto;
+    // 直达卡强制不自动前往，避免分享者开着自动跳转把对方一打开就带走
+    let auto = sharedSite ? false : state.auto;
     let spinTimer = 0;
     let tickTimer = 0;
     let disposed = false;
@@ -363,6 +369,7 @@
         const c = holeOfSite(current);
         const isBuiltin = !!current.builtin;
         stage.innerHTML = `<div class="blind-card">
+          ${isShared ? '<p class="blind-share-hint">有人把这张卡发给了你</p>' : ''}
           <div role="status" aria-live="polite" aria-atomic="true">
             <span class="blind-badge" style="background:${c.accent};color:var(--on-accent)">${esc(c.label)}</span>
             <h2>${esc(current.name)}</h2>
@@ -399,6 +406,7 @@
         renderStage();
         spinTimer = setTimeout(() => {
           if (disposed) return;
+          isShared = false;
           current = drawNextSite(hole, acceptFor(), ageOf) || SITES[0];
           phase = 'revealed';
           countdown = 5;
@@ -431,7 +439,13 @@
           if (auto && phase === 'revealed' && !autoFired) startTick(); else stopTick();
         }
       };
-      scheduleSpin(900);
+      if (sharedSite) {
+        current = sharedSite;
+        phase = 'revealed';
+        renderStage();
+      } else {
+        scheduleSpin(900);
+      }
       return () => { disposed = true; clearTimeout(spinTimer); stopTick(); pageController = null; };
     };
     return { html, title: '往下掉 · 兔洞', mount };
