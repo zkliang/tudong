@@ -141,9 +141,9 @@
     fav: cleanRecords(readStore(KEYS.fav, [], 'array'), validRef),
     sub: cleanRecords(readStore(KEYS.sub, [], 'array'), (x) => validRef(x) && typeof x.name === 'string' && typeof x.url === 'string'),
     hist: cleanRecords(readStore(KEYS.hist, [], 'array'), validRef),
-    auto: readStore(KEYS.auto, false)
+    auto: readStore(KEYS.auto, true)
   };
-  if (typeof state.auto !== 'boolean') state.auto = false;
+  if (typeof state.auto !== 'boolean') state.auto = true;
   const TITLE = '兔洞 · GO一下，带你逃出信息茧房';
   const main = $('#main');
   // 预览面板回写可能注入编辑器属性和固定内联字号，保存首屏时先净化，避免污染运行时
