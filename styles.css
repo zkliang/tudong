@@ -431,6 +431,10 @@ img { max-width: 100%; height: auto; }
 .form-foot { max-width: 620px; margin-top: 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; max-width: 620px; }
 .form-error { font-size: 13px; color: var(--signal); font-weight: 600; }
+.check-field { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 10px; max-width: 620px; border: 2px dashed #17150f; background: var(--lime); padding: 14px; color: #17150f; }
+.check-field .check { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--signal); cursor: pointer; }
+.check-field .check-label { font-size: 14px; font-weight: 700; cursor: pointer; }
+.check-field .check-hint { flex: 0 0 100%; padding-left: 28px; font-size: 12px; color: #4a4636; }
 .aside-note { margin-top: 32px; border: 2px solid var(--ink); background: var(--lime); padding: 18px; max-width: 620px; font-size: 13px; }
 .aside-note h2 { font-family: var(--font-display); font-size: 17px; font-weight: 900; margin-bottom: 8px; }
 .aside-note li { margin-top: 4px; }
