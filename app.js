@@ -493,25 +493,25 @@
         </div>
         <label class="field"><span class="field-label">一句话介绍 *</span>
           <textarea class="textarea" name="blurb" maxlength="80" required placeholder="它到底是个什么？讲清楚，别让人点进去落差太大"></textarea></label>
-        <label class="field"><span class="field-label">推荐理由（选填）</span>
-          <textarea class="textarea" name="reason" maxlength="200" placeholder="你第一次打开它时是什么感受？"></textarea></label>
+        <label class="field"><span class="field-label">推荐理由 *</span>
+          <textarea class="textarea" name="reason" maxlength="200" required placeholder="你第一次打开它时是什么感受？写清楚才收"></textarea></label>
         <label class="field check-field">
           <input class="check" type="checkbox" name="coffee" required>
           <span class="check-label">请站长喝咖啡 *</span>
           <span class="check-hint">勾一下就行，咖啡先记账上。不勾不给生成。</span>
         </label>
-        <details class="coffee-tip">
-          <summary>真想请，扫这里 <span class="text-soft">（微信支付 · 自愿）</span></summary>
-          <div class="coffee-qr">
-            <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
-            <p>咖啡先记账上，扫码纯属自愿，不影响投稿。</p>
-          </div>
-        </details>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传；草稿只存本机，发给谁由你决定</span></div>
       </form>
-      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 「请站长喝咖啡」是必勾项，不勾生成不了投稿</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
+      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 「请站长喝咖啡」是必勾项，不勾生成不了投稿；推荐理由也是必填</li><li>· 投稿被采纳，站长请你喝回去</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
       <h2 class="sub-head">我的投稿草稿（${mine.length} 条）</h2>
+      ${mine.length ? `<details class="coffee-tip">
+        <summary>投稿生成了，咖啡先记账上 · 真想请，扫这里 <span class="text-soft">（微信支付 · 自愿）</span></summary>
+        <div class="coffee-qr">
+          <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
+          <p>扫码纯属自愿，不影响投稿；要是被采纳，站长请你喝回去。</p>
+        </div>
+      </details>` : ''}
       ${mine.length ? `<div class="site-grid">${mine.map((s) => {
         const hole = holeByKey(s.category);
         return `<article class="site-card">
@@ -847,6 +847,10 @@
     const err = $('#form-error');
     if (!name || !blurb || !safeUrl(url)) {
       err.textContent = '请填写名称、一句话介绍，以及以 http:// 或 https:// 开头的有效网址。';
+      return;
+    }
+    if (!String(fd.get('reason') || '').trim()) {
+      err.textContent = '推荐理由也是必填：说说你第一次打开它时是什么感受。';
       return;
     }
     if (!fd.get('coffee')) {
