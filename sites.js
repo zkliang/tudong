@@ -1,4 +1,4 @@
-/* 站点库 · 6 个兔洞，251 个实测可访问站点（外链 243 + 内置 8，中文向站占比过半）。
+/* 站点库 · 6 个兔洞，250 个实测可访问站点（外链 242 + 内置 8，中文向站占比过半）。
    CATEGORIES 是后台细分类，只用于分散抽样与徽章配色，前台不展示清单；
    扩充只需按同样格式往 SITES 里加一行；url 为空且 builtin 非空表示内置小页。
    新分类必须同时加进某个 HOLES.cats，否则抽样会落错洞。
@@ -317,7 +317,7 @@ window.UB_DATA = {
     { id: '4hou', name: '嘶吼', url: 'https://www.4hou.com/', category: 'hack', blurb: '中文安全技术媒体，把枯燥的公告写成能读完的长文。', why: '一个细节从被发现到被讲清楚，中间隔着多少人的深夜。', uselessLevel: 3, builtin: null },
 
     /* ---------- 27 中文极客工具箱 ---------- */
-    { id: 'hetianlab', name: '合天网安实验室', url: 'https://www.hetianlab.com/', category: 'hack', blurb: '中文在线安全实验环境，一道题就是一间可动手的密室。', why: '不用自己搭环境，也能把「到底怎么运作」亲手试一遍。', uselessLevel: 4, builtin: null },
+    { id: 'hetianlab', name: '舶文网安实验室', url: 'https://www.hetianlab.com/', category: 'hack', blurb: '中文在线安全实验环境（原合天网安实验室），一道题就是一间可动手的密室。', why: '不用自己搭环境，也能把「到底怎么运作」亲手试一遍。', uselessLevel: 4, builtin: null },
     { id: 'tool-lu', name: 'tool.lu 在线工具', url: 'https://www.tool.lu/', category: 'hack', blurb: '一个页面塞满几十个中文小工具：编码、正则、时间戳、颜色换算。', why: '本来只查一个时间戳，半小时后还在挨个点。', uselessLevel: 3, builtin: null },
     { id: 'chinaz-tools', name: '站长工具', url: 'https://tool.chinaz.com/', category: 'hack', blurb: '查域名、查备案、查 IP 的老牌中文工具集合。', why: '一个网站的身世，在这页上能翻出半部互联网史。', uselessLevel: 4, builtin: null },
     { id: 'bejson', name: 'BEJSON', url: 'https://www.bejson.com/', category: 'hack', blurb: '中文 JSON 校验与格式化，顺带挂了一堆转换小工具。', why: '本来只想要个格式化，结果把旁边十几个小工具挨个点了一遍。', uselessLevel: 3, builtin: null },
@@ -330,7 +330,6 @@ window.UB_DATA = {
     /* ---------- 28 中文故事与声音 ---------- */
     { id: 'jianshu', name: '简书', url: 'https://www.jianshu.com/', category: 'story', blurb: '中文写作社区，长文、随笔、连载挤在一起，没人催你更新。', why: '翻到一篇没几个赞的旧文，反而读完了。', uselessLevel: 3, builtin: null },
     { id: 'jjwxc', name: '晋江文学城', url: 'https://www.jjwxc.net/', category: 'story', blurb: '中文原创小说老站，界面几乎没变过，榜单之外全是长篇。', why: '一个二十多年不改版式的网站，装着一整代人的睡前时间。', uselessLevel: 3, builtin: null },
-    { id: 'qiubaike', name: '糗事百科', url: 'https://www.qiubaike.com/', category: 'story', blurb: '网友投稿的中文糗事合集，一条条短到一句话讲完。', why: '别人的社死瞬间，是最古老也最好用的快乐。', uselessLevel: 3, builtin: null },
     { id: 'ximalaya', name: '喜马拉雅', url: 'https://www.ximalaya.com/', category: 'sound', blurb: '中文音频平台，从评书到白噪音，什么都有人录。', why: '搜一个冷门声音，会发现真有人认真录了几十期。', uselessLevel: 2, builtin: null },
     { id: 'qingtingfm', name: '蜻蜓FM', url: 'https://www.qingting.fm/', category: 'sound', blurb: '中文广播与播客聚合，能听见各地电台此刻在放什么。', why: '随便切到一个外地频率，像短暂去了另一个城市。', uselessLevel: 3, builtin: null },
     { id: 'midifan', name: 'midifan', url: 'https://www.midifan.com/', category: 'sound', blurb: '中文音频与音乐制作老站，讲合成器、声卡和录音的脾气。', why: '做音乐的人关心的事，跟听歌的人完全不是一回事。', uselessLevel: 4, builtin: null },

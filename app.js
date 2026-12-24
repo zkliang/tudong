@@ -330,7 +330,7 @@
       const stage = $('#blind-stage', root);
       const isFav = () => !!current && state.fav.some((f) => f.id === current.id);
       const stopTick = () => { clearTimeout(tickTimer); tickTimer = 0; };
-      const firedHint = '已在新标签打开 · 没反应就点「前往」';
+      const firedHint = '已在新标签打开 · 没反应就点「前往」或解除浏览器弹窗阻止';
       const builtinHint = '站内小玩法不自动打开 · 点「前往」查看';
       // 内置小页是本站内容，不参与自动前往：避免非手势打开新标签被拦截，也避免把结果页顶掉
       const autoText = () => !auto ? '已关闭 · 请手动前往'
@@ -420,6 +420,16 @@
       pageController = {
         reroll: () => scheduleSpin(700),
         refreshFavorite: () => { const b = $('#fav-btn', root); if (b) b.textContent = isFav() ? '★ 已收藏' : '☆ 收藏此站'; },
+        // 手动点「前往」后停掉这张卡的自动倒计时，避免回到结果页又被自动带走
+        cancelAuto: () => {
+          if (!auto || autoFired || phase !== 'revealed') return;
+          autoFired = true;
+          stopTick();
+          const el = $('#blind-countdown', root);
+          if (el) el.textContent = firedHint;
+          const fill = $('#auto-jump-fill', root);
+          if (fill) fill.style.transform = 'scaleX(0)';
+        },
         setAuto: (v) => {
           auto = v;
           state.auto = v;
@@ -910,9 +920,10 @@
       closeBookmarkPop();
       return;
     }
-    if (act === 'open-site') { // 原生 <a> 跳转，这里只补一笔点击统计
+    if (act === 'open-site') { // 原生 <a> 跳转，补一笔点击统计并停掉当前卡的自动前往
       const s = siteOf(id);
       if (window.UB_STATS && s) window.UB_STATS.openSite(s, 'manual');
+      if (pageController && pageController.cancelAuto) pageController.cancelAuto();
       return;
     }
     if (act === 'copy-sub') {
