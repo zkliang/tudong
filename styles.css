@@ -435,7 +435,7 @@ img { max-width: 100%; height: auto; }
 .check-field .check { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--signal); cursor: pointer; }
 .check-field .check-label { font-size: 14px; font-weight: 700; cursor: pointer; }
 .check-field .check-hint { flex: 0 0 100%; padding-left: 28px; font-size: 12px; color: #4a4636; }
-.coffee-tip { max-width: 620px; font-size: 13px; }
+.coffee-tip { max-width: 620px; font-size: 13px; margin: 6px 0 18px; }
 .coffee-tip summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
 .coffee-tip summary .text-soft { font-weight: 400; }
 .coffee-qr { margin-top: 6px; border: 2px solid var(--line); background: var(--card); padding: 14px; }
