@@ -464,10 +464,11 @@
       `扔进：${hole.label}`,
       `未知度：${Number(s.uselessLevel) || 4}/5`,
       `一句话介绍：${s.blurb}`,
-      s.reason ? `推荐理由：${s.reason}` : ''
+      s.reason ? `推荐理由：${s.reason}` : '',
+      '请站长喝咖啡：已勾（记一杯）'
     ].filter(Boolean).join('\n');
   }
-  const submitMailto = (s) => 'mailto:contact@freenav.net?subject='
+  const submitMailto = (s) => 'mailto:zkl3@msn.com?subject='
     + encodeURIComponent('兔洞投稿 · ' + s.name)
     + '&body=' + encodeURIComponent(submitText(s));
 
@@ -477,7 +478,7 @@
       <div class="page-head">
         <p class="eyebrow">SUBMIT · 投稿箱</p>
         <h1 class="page-title">把你撞见的好去处扔进来</h1>
-        <p class="page-sub">只收能让人「原来还有这种东西」的站点。填完生成一段投稿文本，复制后发到 contact@freenav.net，或直接点「用邮件发送」。</p>
+        <p class="page-sub">只收能让人「原来还有这种东西」的站点。填完生成一段投稿文本，复制后发到 zkl3@msn.com，或直接点「用邮件发送」。</p>
       </div>
       <form id="submit-form" class="form-grid" novalidate>
         <label class="field"><span class="field-label">网站名称 *</span>
@@ -494,10 +495,15 @@
           <textarea class="textarea" name="blurb" maxlength="80" required placeholder="它到底是个什么？讲清楚，别让人点进去落差太大"></textarea></label>
         <label class="field"><span class="field-label">推荐理由（选填）</span>
           <textarea class="textarea" name="reason" maxlength="200" placeholder="你第一次打开它时是什么感受？"></textarea></label>
+        <label class="field check-field">
+          <input class="check" type="checkbox" name="coffee" required>
+          <span class="check-label">请站长喝咖啡 *</span>
+          <span class="check-hint">勾一下就行，咖啡先记账上。不勾不给生成。</span>
+        </label>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传；草稿只存本机，发给谁由你决定</span></div>
       </form>
-      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 contact@freenav.net，或点「用邮件发送」</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
+      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 「请站长喝咖啡」是必勾项，不勾生成不了投稿</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
       <h2 class="sub-head">我的投稿草稿（${mine.length} 条）</h2>
       ${mine.length ? `<div class="site-grid">${mine.map((s) => {
         const hole = holeByKey(s.category);
@@ -548,7 +554,7 @@
           <li>跳转不携带你的收藏、投稿或身份信息，也不发送来源页地址（链接均带 noreferrer）。</li>
         </ul>
         <h2>发现外链有问题</h2>
-        <p>如果某个外链失效，或者你认为它违规、侵权、不适合出现在这里，请发邮件到 <a href="mailto:contact@freenav.net?subject=%E5%85%94%E6%B4%9E%20%C2%B7%20%E5%A4%96%E9%93%BE%E5%8F%8D%E9%A6%88">contact@freenav.net</a>（标题注明「兔洞 · 外链反馈」），附上链接与原因。我们会核实处理，必要时直接下架。</p>
+        <p>如果某个外链失效，或者你认为它违规、侵权、不适合出现在这里，请发邮件到 <a href="mailto:zkl3@msn.com?subject=%E5%85%94%E6%B4%9E%20%C2%B7%20%E5%A4%96%E9%93%BE%E5%8F%8D%E9%A6%88">zkl3@msn.com</a>（标题注明「兔洞 · 外链反馈」），附上链接与原因。我们会核实处理，必要时直接下架。</p>
         <h2>本站自己的数据</h2>
         <ul>
           <li>收藏、浏览记录只存在你自己的浏览器 localStorage 里，不会上传；投稿草稿也只存本机，需要你自行复制或通过邮件发出。</li>
@@ -836,6 +842,10 @@
       err.textContent = '请填写名称、一句话介绍，以及以 http:// 或 https:// 开头的有效网址。';
       return;
     }
+    if (!fd.get('coffee')) {
+      err.textContent = '「请站长喝咖啡」是必勾项，勾一下再生成投稿。';
+      return;
+    }
     err.textContent = '';
     state.sub.unshift({
       id: 'sub-' + Date.now(),
@@ -846,7 +856,7 @@
     });
     writeStore(KEYS.sub, state.sub);
     copyText(submitText(state.sub[0])).then((ok) => {
-      toast(ok ? '投稿草稿已存下，内容已复制——发给 contact@freenav.net 即可' : '投稿草稿已存下，点「复制投稿内容」再发出');
+      toast(ok ? '投稿草稿已存下，内容已复制——发给 zkl3@msn.com 即可' : '投稿草稿已存下，点「复制投稿内容」再发出');
     });
     render();
     const target = $('.sub-head');
