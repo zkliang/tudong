@@ -86,7 +86,7 @@ const sections = HOLES.map((h, hi) => {
       const href = s.builtin ? `../#/mini/${esc(s.builtin)}` : s.url;
       const attrs = s.builtin ? '' : ' target="_blank" rel="noopener noreferrer"';
       const tag = s.builtin ? '<span class="mini-tag">站内彩蛋</span>' : '<span class="arrow" aria-hidden="true">↗</span>';
-      return `<li class="card"><a class="name" href="${esc(href)}"${attrs}>${esc(s.name)}${tag}</a><p class="blurb">${esc(s.blurb)}</p></li>`;
+      return `<li class="card"><a class="name" href="${esc(href)}"${attrs}>${esc(s.name)}${tag}</a><p class="blurb">${esc(s.blurb)}</p><a class="detail" href="../s/${encodeURIComponent(s.id)}/">看介绍 →</a></li>`;
     }).join('\n          ');
     return `
       <div class="cat">
@@ -191,6 +191,8 @@ const html = `<!DOCTYPE html>
     .arrow { font-size: 12px; font-weight: 400; color: var(--ink-soft); flex: none; }
     .mini-tag { flex: none; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--ink); color: var(--paper); }
     .blurb { margin-top: 6px; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+    .detail { display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent-ink); }
+    .detail:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .foot { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 44px; font-size: 12px; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .foot a { text-decoration: underline; text-underline-offset: 3px; }

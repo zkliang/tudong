@@ -9,11 +9,13 @@ GO一下，带你逃出信息茧房，随机打开一个未知网站。
 | 文件 | 作用 |
 |---|---|
 | `index.html` | 唯一页面，含首屏、SEO/OG 元信息 |
-| `sites/index.html` | 「全部站点」清单页（`/sites/`，纯静态、零 JS）。由 `build-sites-page.mjs` 生成，首页页脚低调入口；含全部站点链接与 ItemList 结构化数据，已进 sitemap |
+| `sites/index.html` | 「全部站点」清单页（`/sites/`，纯静态、零 JS）。由 `build-sites-page.mjs` 生成，首页页脚低调入口；每站带「看介绍 →」内链及 ItemList 结构化数据 |
+| `s/<id>/index.html` | 252 个单站静态详情页（`/s/<id>/`，纯静态、零 JS），每页独立 title / description / OG 标签与 BreadcrumbList，承接长尾搜索与微信分享卡。由 `build-site-pages.mjs` 生成 |
 | `styles.css` | 全站样式与响应式 |
 | `themes.css` / `themes.js` | 日间 / 夜间两套配色切换 |
 | `sites.js` | 站点库：6 个兔洞、21 个细分类、252 个站点（外链 244 + 内置 8） |
 | `build-sites-page.mjs` | 生成 `sites/index.html` 的脚本（只在改站点后手动运行，运行时不需要） |
+| `build-site-pages.mjs` | 批量生成 252 个 `s/<id>/index.html` 与 `sitemap.xml`（254 条 URL） |
 | `analytics.js` | 百度统计接入（已启用，站点 ID 已填；清空 `baiduId` 即完全不加载；启用后上报 PV 与前往点击事件） |
 | `app.js` | 路由、三层洗牌袋抽卡、收藏、投稿、分享、内置小页 |
 | `og-cover.png` | 1200×630 分享封面 |
@@ -42,10 +44,10 @@ GO一下，带你逃出信息茧房，随机打开一个未知网站。
 
 ## 维护
 
-- 新增站点：在 `sites.js` 的 `SITES` 里按同样格式加一行；`category` 必须是 `CATEGORIES` 中已存在且属于某个 `HOLES.cats` 的 key。改完运行 `node build-sites-page.mjs` 重新生成 `sites/index.html`，并视情况更新 `sitemap.xml` 的 lastmod。
+- 新增站点：在 `sites.js` 的 `SITES` 里按同样格式加一行；`category` 必须是 `CATEGORIES` 中已存在且属于某个 `HOLES.cats` 的 key。改完依次运行 `node build-site-pages.mjs`（生成单站详情页与 sitemap）和 `node build-sites-page.mjs`（重生成清单页），再部署。
 - 文案与颜色：`styles.css` 顶部 `:root` 变量，深浅色在 `themes.css`。
 - 投稿：纯静态站没有后端，`#/submit` 只生成投稿文本与本地草稿；表单里「请站长喝咖啡」为必勾项、「推荐理由」为必填，未满足不给生成，生成文本会带上「已勾（记一杯）」。收款码（`coffee-qr.jpg`）放在生成投稿后的草稿区上方，可展开「真想请，扫这里」，纯自愿、不影响投稿；文案写明「被采纳，站长请你喝回去」。投稿人需点「复制投稿内容」或「用邮件发送」到 `zkl3@msn.com`，站点不会自动收到投稿。
 - 主题：首次访问跟随系统 `prefers-color-scheme`；用户亲手切换后才写入 `localStorage`。
 - 自动前往：默认开启（`state.auto` 初始 `true`），抽到外链 5 秒后自动在新标签打开；用户手动关掉开关后才写 `localStorage`，并长期记住偏好。内置小页即使开启也不自动打开，需点「前往」在当前页进入 `#/mini/...`；倒计时归零后文案会提示「已在新标签打开 · 没反应就点「前往」」，并保留手动「前往」按钮兜底弹窗拦截。
-- 分享直达：结果页「分享」复制 `#/random?site=<id>` 直达链接，对方打开直接看到同一张卡（顶部提示「有人把这张卡发给了你」，强制不自动前往、不写抽卡历史、不启动倒计时）；点「再来一次」回到正常随机。非法 id 回落到普通随机页。静态站无法按参数生成动态 OG 卡，微信里仍显示默认封面，靠分享文案勾人。
+- 分享直达：结果页「分享」复制 `/s/<id>/` 静态详情页链接，对方打开直接看到同一张卡，且每页独立 `og:title` / `og:description`，微信里能显示站名和简介；详情页不自动前往，点「再 GO 一次」回到随机。旧 `#/random?site=<id>` 仍兼容（直达同一张卡、强制不自动前往、不写抽卡历史），非法 id 回落到普通随机页。
 - 反馈邮箱：`zkl3@msn.com`（已可正常收信，无需再配 MX）。改邮箱时全局替换 `app.js` 里的 `mailto:` 与文案、`README.md` 即可。

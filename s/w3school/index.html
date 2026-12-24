@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- 本文件由 build-site-pages.mjs 从 sites.js 生成；改站点请改 sites.js 后重跑脚本，不要手改本文件。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="更老一代的中文网页教程，多少人的第一行 HTML 是在这儿敲的。 互联网的地基，有一半人是靠这个页面认识的。">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="canonical" href="https://hole.freenav.net/s/w3school/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="兔洞">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://hole.freenav.net/s/w3school/">
+  <meta property="og:title" content="我在「兔洞」抽到了 W3School 中文版">
+  <meta property="og:description" content="更老一代的中文网页教程，多少人的第一行 HTML 是在这儿敲的。 互联网的地基，有一半人是靠这个页面认识的。">
+  <meta property="og:image" content="https://hole.freenav.net/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="我在「兔洞」抽到了 W3School 中文版">
+  <meta name="twitter:description" content="更老一代的中文网页教程，多少人的第一行 HTML 是在这儿敲的。 互联网的地基，有一半人是靠这个页面认识的。">
+  <meta name="twitter:image" content="https://hole.freenav.net/og-cover.png">
+  <title>W3School 中文版 · 兔洞</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23d8ff4f' stroke='%2317150f' stroke-width='2.5'/%3E%3Cellipse cx='16' cy='20.5' rx='10' ry='5.8' fill='%2317150f'/%3E%3Cellipse cx='16' cy='20.5' rx='6.6' ry='3.7' fill='%23d8ff4f'/%3E%3Cellipse cx='16' cy='20.5' rx='3.6' ry='2' fill='%2317150f'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23e2483d'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"W3School 中文版 · 兔洞","url":"https://hole.freenav.net/s/w3school/","inLanguage":"zh-CN","description":"更老一代的中文网页教程，多少人的第一行 HTML 是在这儿敲的。 互联网的地基，有一半人是靠这个页面认识的。","isPartOf":{"@type":"WebSite","name":"兔洞","url":"https://hole.freenav.net/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"兔洞","item":"https://hole.freenav.net/"},{"@type":"ListItem","position":2,"name":"全部站点","item":"https://hole.freenav.net/sites/"},{"@type":"ListItem","position":3,"name":"W3School 中文版","item":"https://hole.freenav.net/s/w3school/"}]}}</script>
+  <style>
+    :root {
+      --paper: #f4f1e8; --card: #fbf9f2; --ink: #17150f; --ink-soft: #5c584c; --line: #d4cfc0;
+      --signal: #c8342a; --lime: #d8ff4f; --accent: #0f766e;
+      --font-display: "Arial Black", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15130f; --card: #1e1b16; --ink: #f2eee2; --ink-soft: #a39d8d; --line: #332f28; --accent: #358c85; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    :focus-visible { outline: 3px solid #2b5cff; outline-offset: 3px; }
+    .wrap { width: min(760px, 100% - 40px); margin-inline: auto; }
+    .bar { border-bottom: 1px solid var(--line); }
+    .bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 900; font-size: 18px; }
+    .brand svg { display: block; }
+    .back { font-size: 13px; font-weight: 600; padding: 7px 14px; border: 1.5px solid var(--ink); border-radius: 999px; white-space: nowrap; }
+    .back:hover { background: var(--ink); color: var(--paper); }
+    main { padding: 46px 0 24px; }
+    .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(30px, 5.4vw, 50px); line-height: 1.12; margin-top: 12px; }
+    .domain { margin-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--ink-soft); }
+    .card { margin-top: 26px; border-top: 4px solid var(--accent); border-radius: 0 14px 14px 14px; background: var(--card); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 26px; }
+    .blurb { font-size: 17px; line-height: 1.75; }
+    .why { margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--accent); font-size: 15px; color: var(--ink-soft); }
+    .meter { margin-top: 20px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
+    .meter i { width: 18px; height: 8px; border: 1.5px solid var(--ink); border-radius: 2px; }
+    .meter i.on { background: var(--accent); border-color: var(--accent); }
+    .actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-block; padding: 13px 22px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 800; font-size: 15px; }
+    .btn-main { background: var(--signal); border-color: var(--signal); color: #fff; }
+    .btn-main:hover { filter: brightness(1.08); }
+    .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+    .rel { margin-top: 46px; border-top: 1px solid var(--line); padding-top: 22px; }
+    .rel h2 { font-family: var(--font-display); font-size: 18px; font-weight: 900; }
+    .rel ul { margin-top: 14px; display: grid; gap: 10px; }
+    .rel li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
+    .rel li a { font-weight: 700; }
+    .rel li a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .rel li span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-soft); }
+    .foot { margin-top: 46px; border-top: 1px solid var(--line); padding: 22px 0 44px; font-size: 12px; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .foot a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      main { padding-top: 32px; }
+      .card { padding: 18px; }
+      .btn { padding: 11px 18px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="../../" aria-label="回到兔洞首页">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="11" ry="6" fill="currentColor"></ellipse><ellipse cx="16" cy="21" rx="7" ry="3.7" fill="#d8ff4f"></ellipse><ellipse cx="16" cy="21" rx="3.7" ry="2" fill="currentColor"></ellipse><circle cx="16" cy="9" r="2.6" fill="#c8342a"></circle></svg>
+        <span>兔洞</span>
+      </a>
+      <a class="back" href="../../">← 回到洞口，点 GO</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">人类存档 / 学习资源</p>
+    <h1>W3School 中文版</h1>
+    <p class="domain">w3school.com.cn</p>
+    <div class="card">
+      <p class="blurb">更老一代的中文网页教程，多少人的第一行 HTML 是在这儿敲的。</p>
+      <p class="why">互联网的地基，有一半人是靠这个页面认识的。</p>
+      <p class="meter"><span>未知度</span><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><span>3/5</span></p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main" href="https://www.w3school.com.cn/" target="_blank" rel="noopener noreferrer">前往 w3school.com.cn ↗</a>
+      <a class="btn btn-ghost" href="../../#/random">再 GO 一次 →</a>
+    </div>
+    <section class="rel" aria-labelledby="rel"><h2 id="rel">同一格里的其他角落</h2><ul>
+        <li><a href="../xuetangx/">学堂在线</a><span>清华发起的中文慕课平台，把一门门大学课完整搬到网上，课件、作业、讨论区都在。</span></li>
+        <li><a href="../icourse163/">中国大学MOOC</a><span>国内高校课程合集，从「剪纸艺术」到「材料力学」，什么课都有人认真录完。</span></li>
+        <li><a href="../smartedu/">国家智慧教育平台</a><span>把中小学到职教的课程资源整合成一张大地图，安静、无广告，不用登录也能看。</span></li>
+        <li><a href="../shuge/">书格</a><span>专门分享高清古籍扫描的中文小站，宋版书、古画册能一路放大到看清纸纹。</span></li>
+      </ul></section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>✳ 兔洞 · 点开外链即离开本站，内容由第三方运营 · <a href="../../#/disclaimer">外链声明</a> · <a href="../../sites/">全部站点</a></span>
+    <span><a href="../../">回首页，点 GO</a></span>
+  </footer>
+</body>
+</html>

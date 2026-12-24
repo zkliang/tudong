@@ -210,7 +210,7 @@
     if (missing) { toast('这个角落已经不在了'); return; }
     const base = location.href.split(/[?#]/)[0];
     const text = site
-      ? `我在「兔洞」抽到了 ${site.name}——${site.blurb} 原来还有这种东西，点开就是这张卡：\n${base}#/random?site=${encodeURIComponent(site.id)}`
+      ? `我在「兔洞」抽到了 ${site.name}——${site.blurb} 原来还有这种东西，点开就是这张卡：\n${base}s/${encodeURIComponent(site.id)}/`
       : `「GO一下，带你逃出信息茧房，随机打开一个未知网站。」来「兔洞」，落地才发现：原来还有这种东西。${base}`;
     copyText(text).then((ok) => toast(ok ? '分享文案已复制' : manualCopyHint()));
   }
