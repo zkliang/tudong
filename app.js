@@ -141,9 +141,9 @@
     fav: cleanRecords(readStore(KEYS.fav, [], 'array'), validRef),
     sub: cleanRecords(readStore(KEYS.sub, [], 'array'), (x) => validRef(x) && typeof x.name === 'string' && typeof x.url === 'string'),
     hist: cleanRecords(readStore(KEYS.hist, [], 'array'), validRef),
-    auto: readStore(KEYS.auto, true)
+    auto: readStore(KEYS.auto, false)
   };
-  if (typeof state.auto !== 'boolean') state.auto = true;
+  if (typeof state.auto !== 'boolean') state.auto = false;
   const TITLE = '兔洞 · GO一下，带你逃出信息茧房';
   const main = $('#main');
   // 预览面板回写可能注入编辑器属性和固定内联字号，保存首屏时先净化，避免污染运行时
@@ -333,7 +333,7 @@
       const firedHint = '已在新标签打开 · 没反应就点「前往」或解除浏览器弹窗阻止';
       const builtinHint = '站内小玩法不自动打开 · 点「前往」查看';
       // 内置小页是本站内容，不参与自动前往：避免非手势打开新标签被拦截，也避免把结果页顶掉
-      const autoText = () => !auto ? '已关闭 · 请手动前往'
+      const autoText = () => !auto ? '只抽不跳 · 去不去自己定'
         : autoFired ? firedHint
         : (current && current.builtin ? builtinHint : `${Math.max(0, countdown)} 秒后自动打开`);
       const startTick = () => {
@@ -387,7 +387,7 @@
             <label class="auto-jump-switch">
               <input type="checkbox" id="auto-jump" ${auto ? 'checked' : ''}>
               <span class="switch-track" aria-hidden="true"></span>
-              <span class="switch-copy">${auto ? (isBuiltin ? '已开启：站内小玩法不会自动打开，点「前往」查看' : '已开启：倒计时结束自动跳到该网站') : '已关闭：只抽不跳，去不去自己定'}</span>
+              <span class="switch-copy">${auto ? (isBuiltin ? '已开启：站内小玩法不会自动打开，点「前往」查看' : '已开启：倒计时结束自动跳到该网站') : '只抽不跳：点「前往」才打开，想自动可打开开关'}</span>
             </label>
           </div>
           <div class="blind-actions">
@@ -443,7 +443,7 @@
           const copy = $('.switch-copy', root);
           if (copy) copy.textContent = auto
             ? (current && current.builtin ? '已开启：站内小玩法不会自动打开，点「前往」查看' : '已开启：倒计时结束自动跳到该网站')
-            : '已关闭：只抽不跳，去不去自己定';
+            : '只抽不跳：点「前往」才打开，想自动可打开开关';
           const fill = $('#auto-jump-fill', root);
           if (fill) fill.style.transform = `scaleX(${auto && !autoFired && current && !current.builtin ? Math.max(0, countdown) / 5 : 0})`;
           if (auto && phase === 'revealed' && !autoFired) startTick(); else stopTick();
@@ -489,7 +489,7 @@
       `未知度：${Number(s.uselessLevel) || 4}/5`,
       `一句话介绍：${s.blurb}`,
       s.reason ? `推荐理由：${s.reason}` : '',
-      '请站长喝咖啡：已勾（记一杯）'
+      s.coffee ? '请站长喝咖啡：已勾（记一杯）' : ''
     ].filter(Boolean).join('\n');
   }
   const submitMailto = (s) => 'mailto:zkl3@msn.com?subject='
@@ -520,22 +520,15 @@
         <label class="field"><span class="field-label">推荐理由 *</span>
           <textarea class="textarea" name="reason" maxlength="200" required placeholder="你第一次打开它时是什么感受？写清楚才收"></textarea></label>
         <label class="field check-field">
-          <input class="check" type="checkbox" name="coffee" required>
-          <span class="check-label">请站长喝咖啡 *</span>
-          <span class="check-hint">勾一下就行，咖啡先记账上。不勾不给生成。</span>
+          <input class="check" type="checkbox" name="coffee">
+          <span class="check-label">请站长喝咖啡（可选）</span>
+          <span class="check-hint">勾一下就记一杯，不勾也照常生成投稿。</span>
         </label>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传；草稿只存本机，发给谁由你决定</span></div>
       </form>
-      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 「请站长喝咖啡」是必勾项，不勾生成不了投稿；推荐理由也是必填</li><li>· 投稿被采纳，站长请你喝回去</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
+      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 推荐理由必填；「请站长喝咖啡」纯属自愿，不勾也能投稿</li><li>· 投稿被采纳，站长请你喝回去</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
       <h2 class="sub-head">我的投稿草稿（${mine.length} 条）</h2>
-      ${mine.length ? `<details class="coffee-tip">
-        <summary>投稿生成了，咖啡先记账上 · 真想请，扫这里 <span class="text-soft">（微信支付 · 自愿）</span></summary>
-        <div class="coffee-qr">
-          <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
-          <p>勾一下是投稿门票，扫不扫全凭自愿；要是被采纳，站长请你喝回去。</p>
-        </div>
-      </details>` : ''}
       ${mine.length ? `<div class="site-grid">${mine.map((s) => {
         const hole = holeByKey(s.category);
         return `<article class="site-card">
@@ -548,6 +541,14 @@
         </div>
       </article>`;
       }).join('')}</div>` : `<div class="empty-box"><p>还没有投稿草稿。</p><p>第一个未知角落由你来推荐。</p></div>`}
+      <h2 class="sub-head">支持兔洞</h2>
+      <details class="coffee-tip">
+        <summary>想请站长喝杯咖啡？扫这里 <span class="text-soft">（微信支付 · 完全自愿，与投稿无关）</span></summary>
+        <div class="coffee-qr">
+          <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
+          <p>赏不赏都不影响投稿；要是被采纳，站长请你喝回去。</p>
+        </div>
+      </details>
     </div>`;
     return { html, title: '我要投稿 · 兔洞' };
   }
@@ -877,17 +878,14 @@
       err.textContent = '推荐理由也是必填：说说你第一次打开它时是什么感受。';
       return;
     }
-    if (!fd.get('coffee')) {
-      err.textContent = '「请站长喝咖啡」是必勾项，勾一下再生成投稿。';
-      return;
-    }
     err.textContent = '';
     state.sub.unshift({
       id: 'sub-' + Date.now(),
       name, url, blurb,
       reason: String(fd.get('reason') || '').trim(),
       category: String(fd.get('category') || HOLES[0].key),
-      uselessLevel: Number(fd.get('uselessLevel')) || 4
+      uselessLevel: Number(fd.get('uselessLevel')) || 4,
+      coffee: !!fd.get('coffee')
     });
     writeStore(KEYS.sub, state.sub);
     copyText(submitText(state.sub[0])).then((ok) => {
