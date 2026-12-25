@@ -210,6 +210,7 @@ const html = `<!DOCTYPE html>
       .card:hover { transform: none; }
     }
   </style>
+  <script defer src="../analytics.js"></script>
 </head>
 <body>
   <header class="bar">

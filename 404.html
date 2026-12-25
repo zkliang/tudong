@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>掉出洞外了 · 兔洞</title>
+  <style>
+    :root { --paper: #f4f1e8; --card: #fbf9f2; --ink: #17150f; --signal: #c8342a; --lime: #d8ff4f; --mono: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #10131a; --card: #1b212d; --ink: #f2efe6; --signal: #ff6b5f; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+    .box { width: min(560px, 100%); padding: clamp(28px, 6vw, 48px); background: var(--card); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+    .code { font-family: var(--mono); font-size: clamp(56px, 14vw, 96px); font-weight: 900; line-height: 1; color: var(--signal); letter-spacing: -.06em; }
+    .tag { display: inline-block; margin: 14px 0 10px; padding: 3px 10px; background: var(--lime); color: #17150f; border: 2px solid var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+    h1 { margin: 0 0 10px; font-size: clamp(24px, 5vw, 34px); font-weight: 900; line-height: 1.2; }
+    p { margin: 0 0 24px; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
+    a.btn:hover { background: var(--lime); color: #17150f; }
+    a.btn.primary { background: var(--signal); color: #fff; }
+    a.btn.primary:hover { background: var(--ink); color: var(--paper); }
+    .foot { margin-top: 22px; font-family: var(--mono); font-size: 12px; opacity: .75; }
+    .foot a { color: inherit; }
+  </style>
+  <script defer src="./analytics.js"></script>
+</head>
+<body>
+  <main class="box">
+    <div class="code" aria-hidden="true">404</div>
+    <span class="tag">/ 掉出洞外</span>
+    <h1>这个洞口不在图上。</h1>
+    <p>你要找的页面没在这儿，可能早就塌了，也可能从来就没存在过。别急，回到洞口重新 GO 一次。</p>
+    <div class="actions">
+      <a class="btn primary" href="./#/random">再 GO 一次 ↓</a>
+      <a class="btn" href="./sites/">看全部站点</a>
+      <a class="btn" href="./">回首页</a>
+    </div>
+    <div class="foot">✳ 兔洞 · <a href="https://freenav.net/" rel="noopener noreferrer">FreeNav 主站 ↗</a></div>
+  </main>
+</body>
+</html>

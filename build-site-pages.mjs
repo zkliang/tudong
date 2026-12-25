@@ -173,6 +173,7 @@ const page = (s) => {
       .btn { padding: 11px 18px; font-size: 14px; }
     }
   </style>
+  <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <header class="bar">

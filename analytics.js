@@ -23,9 +23,17 @@ window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '1ae6acf2fc4c5e43cf74268
   api.enabled = true;
 
   // hash 路由切换时补报一次 PV；首屏 PV 由 hm.js 自动上报
-  var last = location.pathname + location.search + location.hash;
+  // 归一成干净路径：/#/ 与 / 合并，/#/random?site=xxx 记为 /random（剥掉 query，不送站点 id）
+  function cleanPV() {
+    var hash = location.hash.replace(/^#/, '');
+    var q = hash.indexOf('?');
+    if (q >= 0) hash = hash.slice(0, q);
+    if (!hash || hash === '/') return location.pathname + location.search;
+    return '/' + hash.replace(/^\/+/, '');
+  }
+  var last = cleanPV();
   window.addEventListener('hashchange', function () {
-    var cur = location.pathname + location.search + location.hash;
+    var cur = cleanPV();
     if (cur === last) return;
     last = cur;
     _hmt.push(['_trackPageview', cur]);
