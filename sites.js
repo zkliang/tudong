@@ -39,7 +39,7 @@ window.UB_DATA = {
 
   SITES: [
     /* ---------- 01 独立博客 ---------- */
-    { id: 'ruanyifeng', name: '阮一峰的网络日志', url: 'https://www.ruanyifeng.com/blog/', category: 'blog', blurb: '每周分享技术、读书和见闻，写了十几年，评论区常常比正文还热闹。', why: '一个不追热点的中文技术博客，竟然比大多数资讯站活得都久。', uselessLevel: 2, builtin: null },
+    { id: 'ruanyifeng', name: '阮一峰的网络日志', url: 'https://www.ruanyifeng.com/blog/', category: 'blog', blurb: '每周分享技术、读书和见闻，写了十几年，评论区常常比正文还热闹。', why: '一个不追热点的中文技术博客，竟然比大多数资讯站都活得久。', uselessLevel: 2, builtin: null },
     { id: 'changhai', name: '卢昌海个人主页', url: 'https://www.changhai.org/', category: 'blog', blurb: '物理博士的科普与随笔，从相对论、量子力学一路聊到古诗词。', why: '认真到不像个人博客，读一篇才发现自己以前只是「听说过」物理。', uselessLevel: 4, builtin: null },
     { id: 'yinwang', name: 'Surely I am Joking', url: 'https://www.yinwang.org/', category: 'blog', blurb: '王垠的编程随笔，骂起行业来比写代码还锋利，多年只更新少量几篇。', why: '十年前的话今天读，竟然还在精准描述你所在的公司。', uselessLevel: 4, builtin: null },
     { id: 'solidot', name: '奇客 Solidot', url: 'https://www.solidot.org/', category: 'blog', blurb: '中文开源与科技资讯老站，标题常带一股冷冷的荒诞感。', why: '看惯了通稿，再来读一句「科学家发现……但仍不确定」会觉得清新。', uselessLevel: 3, builtin: null },
@@ -118,7 +118,7 @@ window.UB_DATA = {
     { id: 'bricklink', name: 'BrickLink', url: 'https://www.bricklink.com/', category: 'diy', blurb: '乐高零件的全球目录与交易站，连 1980 年那块冷门砖都查得到。', why: '原来积木不是玩具，是一套有编号、有年份的零件学。', uselessLevel: 4, builtin: null },
     { id: 'hackaday', name: 'Hackaday', url: 'https://hackaday.com/', category: 'diy', blurb: '每天几个全球硬核 DIY 项目，从自制卫星到机械键盘。', why: '看完别人的周末，会默默把「我打算休息一下」说得小声点。', uselessLevel: 4, builtin: null },
     { id: 'dfrobot', name: 'DFRobot', url: 'https://www.dfrobot.com.cn/', category: 'diy', blurb: '中文开源硬件与机器人平台，传感器、套件和教程一应俱全。', why: '中文资料齐全，第一次动手不用先过英语这一关。', uselessLevel: 3, builtin: null },
-    { id: 'mechanical-watch', name: 'Mechanical Watch · 拆开一只机械表', url: 'https://ciechanow.ski/mechanical-watch/', category: 'diy', blurb: '把一只正在走的机械表翻过来，推一下滑杆、拧一下发条，看齿轮怎么把滴答声送出来。', why: '拆表最怕弹簧飞出去找不回来，这页偏让你先放胆拧；英文长文，光玩头几张图就值。', uselessLevel: 4, builtin: null },
+    { id: 'mechanical-watch', name: 'Mechanical Watch · 拆开一只机械表', url: 'https://ciechanow.ski/mechanical-watch/', category: 'diy', blurb: '把一只正在走的机械表翻过来，推一下滑杆、拧一下发条，看齿轮怎么把滴答声送出来。', why: '拆表最怕弹簧飞出去找不回来，这页偏让你先放胆拧。英文长文，光玩头几张图就值。', uselessLevel: 4, builtin: null },
 
     /* ---------- 09 冷知识 ---------- */
     { id: 'guokr', name: '果壳', url: 'https://www.guokr.com/', category: 'trivia', blurb: '中文泛科技社区，把生活里那些似是而非的说法较真到底。', why: '从「微波炉到底有没有害」到「蚊子为什么专咬你」，都有人认真查文献。', uselessLevel: 3, builtin: null },
@@ -312,7 +312,7 @@ window.UB_DATA = {
     { id: 'doubao', name: '豆包', url: 'https://www.doubao.com/', category: 'ai', blurb: '打开即用的中文 AI 助手，界面干净得像个聊天框。', why: '什么都没准备就能开始，这本身就是种设计。', uselessLevel: 2, builtin: null },
     { id: 'moonshot', name: '月之暗面', url: 'https://www.moonshot.cn/', category: 'ai', blurb: 'Kimi 背后团队的官网，只有几页，把想做的事讲得很短。', why: '一家公司的官网可以短到这种程度，反而想多看两眼。', uselessLevel: 4, builtin: null },
     { id: 'minimaxi', name: 'MiniMax', url: 'https://www.minimaxi.com/', category: 'ai', blurb: '国内模型公司的中文官网，产品名一个比一个不像 AI 公司起的。', why: '看看这群人怎么给自己的东西命名，比看参数有意思。', uselessLevel: 4, builtin: null },
-    { id: 'aibase', name: 'AIbase 中文站', url: 'https://www.aibase.com/zh', category: 'ai', blurb: '中文 AI 资讯与工具目录，每天更新一批没听过的小产品。', why: '翻两页就能撞见一个「居然还有人做这个」。', uselessLevel: 3, builtin: null },
+    { id: 'aibase', name: 'AIbase 中文站', url: 'https://www.aibase.com/zh', category: 'ai', blurb: '中文 AI 资讯与工具目录，每天更新一批没听过的小产品。', why: '每天刷两眼，看看这周又冒出了什么没听过的新东西。', uselessLevel: 3, builtin: null },
     { id: 'jiqizhixin', name: '机器之心', url: 'https://www.jiqizhixin.com/', category: 'ai', blurb: '中文 AI 技术媒体，论文解读写得比标题克制得多。', why: '在一片「颠覆」里，还能找到认真讲清楚方法的人。', uselessLevel: 3, builtin: null },
     { id: 'qbitai', name: '量子位', url: 'https://www.qbitai.com/', category: 'ai', blurb: '中文 AI 资讯站，常把一篇论文讲成一个能读完的故事。', why: '本来只想看个热闹，结果记住了一个模型名字。', uselessLevel: 3, builtin: null },
     { id: '4hou', name: '嘶吼', url: 'https://www.4hou.com/', category: 'hack', blurb: '中文安全技术媒体，把枯燥的公告写成能读完的长文。', why: '一个细节从被发现到被讲清楚，中间隔着多少人的深夜。', uselessLevel: 3, builtin: null },

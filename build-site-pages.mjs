@@ -182,7 +182,7 @@ const page = (s) => {
         <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="11" ry="6" fill="currentColor"></ellipse><ellipse cx="16" cy="21" rx="7" ry="3.7" fill="#d8ff4f"></ellipse><ellipse cx="16" cy="21" rx="3.7" ry="2" fill="currentColor"></ellipse><circle cx="16" cy="9" r="2.6" fill="#c8342a"></circle></svg>
         <span>兔洞</span>
       </a>
-      <a class="back" href="../../">← 回到洞口，点 GO</a>
+      <a class="back" href="../../">← 回洞口</a>
     </div>
   </header>
 
@@ -199,14 +199,14 @@ const page = (s) => {
       <a class="btn btn-main" href="${esc(href)}"${attrs}>${esc(cta)}</a>
       <a class="btn btn-ghost" href="../../#/random">再 GO 一次 →</a>
     </div>
-    ${related.length ? `<section class="rel" aria-labelledby="rel"><h2 id="rel">同一格里的其他角落</h2><ul>
+    ${related.length ? `<section class="rel" aria-labelledby="rel"><h2 id="rel">同一个洞里的其他角落</h2><ul>
         ${relatedHTML}
       </ul></section>` : ''}
   </main>
 
   <footer class="foot wrap">
-    <span>✳ 兔洞 · 点开外链即离开本站，内容由第三方运营 · <a href="../../#/disclaimer">外链声明</a> · <a href="../../sites/">全部站点</a></span>
-    <span><a href="../../">回首页，点 GO</a></span>
+    <span>✳ 兔洞 · <a href="../../#/disclaimer">外链声明</a> · <a href="../../sites/">全部站点</a></span>
+    <span><a href="../../#/random">再 GO 一次 →</a></span>
   </footer>
 </body>
 </html>

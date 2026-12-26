@@ -210,8 +210,8 @@
     if (missing) { toast('这个角落已经不在了'); return; }
     const base = location.href.split(/[?#]/)[0];
     const text = site
-      ? `我在「兔洞」抽到了 ${site.name}——${site.blurb} 原来还有这种东西，点开就是这张卡：\n${base}s/${encodeURIComponent(site.id)}/`
-      : `「GO一下，带你逃出信息茧房，随机打开一个未知网站。」来「兔洞」，落地才发现：原来还有这种东西。${base}`;
+      ? `我在「兔洞」抽到了 ${site.name}——${site.blurb}\n\n点开就是这张卡：${base}s/${encodeURIComponent(site.id)}/`
+      : `「GO一下，带你逃出信息茧房，随机打开一个未知网站。」来「兔洞」，随便掉进一个：${base}`;
     copyText(text).then((ok) => toast(ok ? '分享文案已复制' : manualCopyHint()));
   }
 
@@ -330,10 +330,10 @@
       const stage = $('#blind-stage', root);
       const isFav = () => !!current && state.fav.some((f) => f.id === current.id);
       const stopTick = () => { clearTimeout(tickTimer); tickTimer = 0; };
-      const firedHint = '已在新标签打开 · 没反应就点「前往」或解除浏览器弹窗阻止';
-      const builtinHint = '站内小玩法不自动打开 · 点「前往」查看';
+      const firedHint = '已在新标签打开 · 没反应就点「前往」，或允许本站弹窗';
+      const builtinHint = '内置小玩法不自动打开';
       // 内置小页是本站内容，不参与自动前往：避免非手势打开新标签被拦截，也避免把结果页顶掉
-      const autoText = () => !auto ? '只抽不跳 · 去不去自己定'
+      const autoText = () => !auto ? '只抽不跳'
         : autoFired ? firedHint
         : (current && current.builtin ? builtinHint : `${Math.max(0, countdown)} 秒后自动打开`);
       const startTick = () => {
@@ -373,7 +373,7 @@
           <div role="status" aria-live="polite" aria-atomic="true">
             <span class="blind-badge" style="background:${c.accent};color:var(--on-accent)">${esc(c.label)}</span>
             <h2>${esc(current.name)}</h2>
-            <p class="blind-domain">${esc(isBuiltin ? '内置小玩法 · 点「前往」打开' : domainOf(current.url))}</p>
+            <p class="blind-domain">${esc(isBuiltin ? '兔洞内置小玩法' : domainOf(current.url))}</p>
             <p class="blind-blurb">${esc(current.blurb)}</p>
             <p class="blind-why">${esc(current.why)}</p>
             ${meterHTML(current.uselessLevel)}
@@ -387,7 +387,7 @@
             <label class="auto-jump-switch">
               <input type="checkbox" id="auto-jump" ${auto ? 'checked' : ''}>
               <span class="switch-track" aria-hidden="true"></span>
-              <span class="switch-copy">${auto ? (isBuiltin ? '已开启：站内小玩法不会自动打开，点「前往」查看' : '已开启：倒计时结束自动跳到该网站') : '只抽不跳：点「前往」才打开，想自动可打开开关'}</span>
+              <span class="switch-copy">${auto ? '已开启：外链倒计时结束自动打开' : '已关闭：点「前往」才打开'}</span>
             </label>
           </div>
           <div class="blind-actions">
@@ -396,7 +396,7 @@
             <button type="button" class="btn" data-action="favorite" data-id="${esc(current.id)}" id="fav-btn">${isFav() ? '★ 已收藏' : '☆ 收藏此站'}</button>
             <button type="button" class="btn" data-action="share-site" data-id="${esc(current.id)}">分享</button>
           </div>
-          <p class="blind-disclaimer">${isBuiltin ? '这是兔洞自带的小玩法，不离开本站' : '前往的是第三方网站，内容由对方运营'} · <a href="#/disclaimer">外链声明</a></p>
+          <p class="blind-disclaimer">${isBuiltin ? '兔洞自带小玩法，不离开本站' : '第三方网站，内容由对方运营'} · <a href="#/disclaimer">外链声明</a></p>
         </div>`;
       };
       const scheduleSpin = (delay) => {
@@ -442,8 +442,8 @@
           if (el) el.textContent = autoText();
           const copy = $('.switch-copy', root);
           if (copy) copy.textContent = auto
-            ? (current && current.builtin ? '已开启：站内小玩法不会自动打开，点「前往」查看' : '已开启：倒计时结束自动跳到该网站')
-            : '只抽不跳：点「前往」才打开，想自动可打开开关';
+            ? '已开启：外链倒计时结束自动打开'
+            : '已关闭：点「前往」才打开';
           const fill = $('#auto-jump-fill', root);
           if (fill) fill.style.transform = `scaleX(${auto && !autoFired && current && !current.builtin ? Math.max(0, countdown) / 5 : 0})`;
           if (auto && phase === 'revealed' && !autoFired) startTick(); else stopTick();
@@ -468,11 +468,11 @@
       <div class="page-head">
         <p class="eyebrow">MY STASH · 我的收藏</p>
         <h1 class="page-title">私藏的未知角落</h1>
-        <p class="page-sub">共 ${items.length} 个 · 只存在你自己的浏览器里，本站不偷看。</p>
+        <p class="page-sub">共 ${items.length} 个 · 只保存在你自己的浏览器里。</p>
       </div>
       ${items.length
         ? `<div class="site-grid">${items.map((x) => siteCardHTML(x.site, x.savedAt)).join('')}</div>`
-        : `<div class="empty-box"><p>收藏夹比脸还干净</p><p>在抽出的卡片上点「收藏此站」，撞见的好去处就会存到这里。</p><a class="btn btn-signal" href="#/random">GO</a></div>`}
+        : `<div class="empty-box"><p>收藏夹比脸还干净</p><p>抽到喜欢的站，点「收藏此站」就会出现在这里。</p><a class="btn btn-signal" href="#/random">GO</a></div>`}
     </div>`;
     return { html, title: '我的收藏 · 兔洞' };
   }
@@ -501,7 +501,7 @@
       <div class="page-head">
         <p class="eyebrow">SUBMIT · 投稿箱</p>
         <h1 class="page-title">把你撞见的好去处扔进来</h1>
-        <p class="page-sub">只收能让人「原来还有这种东西」的站点。填完点「生成投稿」，再复制文本发到 zkl3@msn.com，或直接点「用邮件发送」。</p>
+        <p class="page-sub">只收能让人愣一下的站点。填完点「生成投稿」，再复制文本发到 zkl3@msn.com。</p>
       </div>
       <form id="submit-form" class="form-grid" novalidate>
         <label class="field"><span class="field-label">网站名称 *</span>
@@ -515,14 +515,14 @@
             <select class="select" name="uselessLevel"><option value="5">5 · 从没听说过</option><option value="4">4 · 相当冷门</option><option value="3">3 · 略有耳闻</option></select></label>
         </div>
         <label class="field"><span class="field-label">一句话介绍 *</span>
-          <textarea class="textarea" name="blurb" maxlength="80" required placeholder="它到底是个什么？讲清楚，别让人点进去落差太大"></textarea></label>
+          <textarea class="textarea" name="blurb" maxlength="80" required placeholder="一两句说清楚：它是什么、点开能看到什么"></textarea></label>
         <label class="field"><span class="field-label">推荐理由 *</span>
-          <textarea class="textarea" name="reason" maxlength="200" required placeholder="你第一次打开它时是什么感受？写清楚才收"></textarea></label>
+          <textarea class="textarea" name="reason" maxlength="200" required placeholder="你第一次打开它时是什么感受？"></textarea></label>
         <div class="field"><a class="btn btn-lime coffee-cta" href="coffee-qr.jpg" target="_blank" rel="noopener noreferrer">请站长喝咖啡</a></div>
         <p class="form-error" id="form-error" role="alert"></p>
-        <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传；草稿只存本机，发给谁由你决定</span></div>
+        <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传，草稿只存在本机</span></div>
       </form>
-      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 推荐理由必填</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
+      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容对得上介绍的站点</li><li>· 不收违法违规、纯带货、核心内容要登录付费的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li></ul></aside>
       <h2 class="sub-head">我的投稿草稿（${mine.length} 条）</h2>
       ${mine.length ? `<div class="site-grid">${mine.map((s) => {
         const hole = holeByKey(s.category);
@@ -535,7 +535,7 @@
           <button type="button" class="btn btn-sm" data-action="remove-sub" data-id="${esc(s.id)}">删除草稿</button>
         </div>
       </article>`;
-      }).join('')}</div>` : `<div class="empty-box"><p>还没有投稿草稿。</p><p>第一个未知角落由你来推荐。</p></div>`}
+      }).join('')}</div>` : `<div class="empty-box"><p>还没有投稿草稿。</p></div>`}
     </div>`;
     return { html, title: '我要投稿 · 兔洞' };
   }
@@ -545,13 +545,13 @@
     return {
       html: `<div class="page prose">
         <div class="page-head"><p class="eyebrow">MANIFESTO / 宣言</p><h1 class="page-title">这里不替你<br>决定下一站。</h1></div>
-        <p>兔洞诞生于一个简单的不满：打开任何一个 App，看到的都是被计算过的世界。算法比你更懂你的弱点，于是好奇心被投喂取代，偶遇被推荐消灭，兴趣慢慢缩成了自己熟悉的那一小块。</p>
-        <p>我们想做一台「反推荐机器」：不预先告诉你里面有什么，只把洞口摆在这儿。点一下 GO，落地却可能让你愣一下：原来还有这种东西。</p>
+        <p>兔洞来自一个挺久的念头：打开任何一个 App，看到的都是被计算过的世界。算法比你更懂你的弱点，于是好奇心被投喂取代，偶遇被推荐消灭，兴趣慢慢缩成了自己熟悉的那一小块。</p>
+        <p>我们想做一台「反推荐机器」：不预先告诉你里面有什么，只把洞口摆在这儿。点一下 GO，真掉下去了，却可能让你愣一下。</p>
         <h2>我们怎么运作</h2>
-        <ul><li>不用登录，不给你建画像，也没有「你可能感兴趣」；访问统计只数访问量和点击，不用来推荐，也不卖给谁。统计脚本可能写入匿名 Cookie，可在浏览器里清除或屏蔽。</li><li>收藏、历史记录只保存在你自己的浏览器 localStorage 中；投稿草稿也只存本机，需要你复制或通过邮件发出，我们不会自动收到。</li><li>静态资源极轻：没有外部字体、没有外链图片；唯一的外部请求是访问统计脚本，屏蔽它不影响使用。</li></ul>
-        <p>没有信息流，也不卖你的数据。</p>
+        <ul><li>不用登录，不问你兴趣，也没有「你可能感兴趣」；下一个看到什么，只由洗牌决定。</li><li>收藏和投稿草稿只存在你自己的浏览器里，不上传服务器；换设备或清缓存会丢。</li><li>打开很快：没有外部字体，也不加载外链图片。</li></ul>
+        <p>没有信息流，也不卖你的数据；访问统计只用来看整体访问量和点击，不参与推荐，细节见<a href="#/disclaimer">外链声明</a>。</p>
         <h2>外链说明</h2>
-        <p>兔洞只做索引和跳转，不生产、不托管外面的页面。点开外链的「前往」会离开本站，目标网站由对方独立运营；内置小玩法仍在本站，不会自动打开，需点「前往」查看——详见<a href="#/disclaimer">外链声明</a>。</p>
+        <p>兔洞只做索引和跳转，不生产、不托管外面的页面。外链由对方独立运营，内置小玩法留在本站——详见<a href="#/disclaimer">外链声明</a>。</p>
         <p>兔洞是 FreeNav 的一个小实验。<a href="https://freenav.net/" target="_blank" rel="noopener noreferrer">去主站逛逛 ↗</a></p>
         <p style="margin-top:28px"><a class="btn btn-signal" href="#/random">GO →</a></p>
       </div>`,
@@ -564,24 +564,24 @@
     return {
       html: `<div class="page prose">
         <div class="page-head"><p class="eyebrow">EXTERNAL LINKS / 外链声明</p><h1 class="page-title">外面的页面，<br>不归我们管。</h1></div>
-        <p>兔洞是一个只做索引与跳转的静态页面：不生产、不抓取、不缓存、不托管第三方网站的内容。这里每一句介绍，只代表我们当时为什么觉得它值得一看。</p>
+        <p>兔洞是一个只做索引与跳转的静态页面：不生产、不抓取、不缓存、不托管第三方网站的内容。这里的每一句介绍，只说明我们当时为什么觉得它值得一看。</p>
         <h2>外链由第三方独立运营</h2>
         <ul>
-          <li>点下外链的「前往」或被自动跳转后，你就离开了本站，适用目标网站的用户协议与隐私政策；内置小页是本站自己的内容，不会自动打开，需手动点「前往」。</li>
+          <li>点下外链的「前往」或被自动跳转后，你就离开了本站，需要遵守目标网站的用户协议与隐私政策；内置小页留在本站，不会自动打开。</li>
           <li>目标网站的内容是否准确、能否打开、是否安全、是否收费，都由该站运营者负责，不代表本站认可或担保。</li>
           <li>遇到要求付费、下载安装、授权登录或填写个人信息的页面，请自行判断风险。</li>
           <li>跳转不携带你的收藏、投稿或身份信息，也不发送来源页地址（链接均带 noreferrer）。</li>
         </ul>
+        <p style="margin-top:14px">内置小页（发呆房间、抽签之类）是兔洞自己的玩梗内容，仅供消遣，不构成任何建议。</p>
         <h2>发现外链有问题</h2>
         <p>如果某个外链失效，或者你认为它违规、侵权、不适合出现在这里，请发邮件到 <a href="mailto:zkl3@msn.com?subject=%E5%85%94%E6%B4%9E%20%C2%B7%20%E5%A4%96%E9%93%BE%E5%8F%8D%E9%A6%88">zkl3@msn.com</a>（标题注明「兔洞 · 外链反馈」），附上链接与原因。我们会核实处理，必要时直接下架。</p>
         <h2>本站自己的数据</h2>
         <ul>
-          <li>收藏、浏览记录只存在你自己的浏览器 localStorage 里，不会上传；投稿草稿也只存本机，需要你自行复制或通过邮件发出。</li>
-          <li>本站用百度统计只数页面访问量与点击，不用于决定你看到什么或广告定向，也不做用户画像。统计脚本可能写入匿名 Cookie，可在浏览器里清除；用浏览器设置或拦截插件屏蔽它，不影响抽卡、收藏与投稿。</li>
-          <li>目前没有广告，也没有联盟推广链接。以后若有，会明确标注「广告 / 赞助」，只放在角落，不混进随机结果。</li>
-          <li>内置小页（发呆房间、抽签之类）是本站自己的玩梗内容，仅供消遣，不构成任何建议。</li>
+          <li>收藏和投稿草稿只存在你自己的浏览器里，不会上传；换设备或清缓存会丢。</li>
+          <li>本站用百度统计看整体访问量和点击，不用来决定你看到什么，也不做用户画像或广告定向。统计脚本可能写入 Cookie，可在浏览器里清除或屏蔽，不影响抽卡、收藏与投稿。</li>
+          <li>如有广告或联盟推广，会明确标注「广告 / 赞助」，只放在固定角落，不混入随机抽取结果。</li>
         </ul>
-        <p class="text-soft" style="font-size:13px">最后更新：2026-12-24 · 本声明可能随站点调整更新，以本页当前版本为准。</p>
+        <p class="text-soft" style="font-size:13px">最后更新：2026-12-26</p>
         <p style="margin-top:28px"><a class="btn btn-signal" href="#/random">GO →</a></p>
       </div>`,
       title: '外链声明 · 兔洞'
@@ -660,7 +660,7 @@
       title: '百科摘要 · 兔洞',
       render: () => {
         const items = [
-          { word: '猫科动物九种坐姿', cat: '生物学', body: '家猫可辨识的 resting posture 共九类，其中「农民揣」出现频率最高，含义为放松与保暖并存。' },
+          { word: '猫科动物九种坐姿', cat: '生物学', body: '家猫常见的休息姿势有九种，其中「农民揣」出现得最多，既能放松，也方便保暖。' },
           { word: '已读不回现象', cat: '社会学', body: '指接收方阅读消息后不予回复的社交行为。学界对其动机存在「权力展示说」与「注意力耗尽说」两种主流解释。' },
           { word: '周一综合症的民间起源', cat: '民俗学', body: '一种周期性情绪低落现象，多发于周日夜间。症状包括对闹钟的强烈敌意与对被窝的过度依恋。' },
           { word: '奶茶的第三种糖度', cat: '食品科学', body: '介于七分甜与五分甜之间的微妙档位，点单时极易引发店员困惑，被称为「最难定义的甜度」。' }
@@ -858,11 +858,11 @@
     const blurb = String(fd.get('blurb') || '').trim();
     const err = $('#form-error');
     if (!name || !blurb || !safeUrl(url)) {
-      err.textContent = '请填写名称、一句话介绍，以及以 http:// 或 https:// 开头的有效网址。';
+      err.textContent = '请填写网站名称和一句话介绍；网址需要以 http:// 或 https:// 开头。';
       return;
     }
     if (!String(fd.get('reason') || '').trim()) {
-      err.textContent = '推荐理由也是必填：说说你第一次打开它时是什么感受。';
+      err.textContent = '推荐理由还没填：说说你第一次打开它时是什么感受。';
       return;
     }
     err.textContent = '';
@@ -957,7 +957,7 @@
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-label', '收藏本站');
     pop.innerHTML = `<p class="bm-title">★ 把「兔洞」收进书签</p>
-      <p class="bm-tip">浏览器不允许网页直接写入书签，按 <kbd>${isMac ? '⌘ + D' : 'Ctrl + D'}</kbd> 就能收进书签栏，下次直接回来 GO。</p>
+      <p class="bm-tip">按 <kbd>${isMac ? '⌘ + D' : 'Ctrl + D'}</kbd> 收进书签栏，下次回来直接 GO。</p>
       <div class="bm-actions"><button type="button" class="btn btn-lime btn-sm" data-action="copy-home">复制本站链接</button><button type="button" class="btn btn-sm" data-action="close-bookmark">知道了</button></div>`;
     document.body.appendChild(pop);
     const r = anchor.getBoundingClientRect();
