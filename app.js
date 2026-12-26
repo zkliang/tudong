@@ -549,7 +549,7 @@
         <p>我们想做一台「反推荐机器」：不预先告诉你里面有什么，只把洞口摆在这儿。点一下 GO，落地却可能让你愣一下：原来还有这种东西。</p>
         <h2>我们怎么运作</h2>
         <ul><li>不用登录，不给你建画像，也没有「你可能感兴趣」；访问统计只数访问量和点击，不用来推荐，也不卖给谁。统计脚本可能写入匿名 Cookie，可在浏览器里清除或屏蔽。</li><li>收藏、历史记录只保存在你自己的浏览器 localStorage 中；投稿草稿也只存本机，需要你复制或通过邮件发出，我们不会自动收到。</li><li>静态资源极轻：没有外部字体、没有外链图片；唯一的外部请求是访问统计脚本，屏蔽它不影响使用。</li></ul>
-        <p>没有信息流，也不卖你的数据。以后若要有广告，也只准安安静静待在角落里，不混进洞里。</p>
+        <p>没有信息流，也不卖你的数据。</p>
         <h2>外链说明</h2>
         <p>兔洞只做索引和跳转，不生产、不托管外面的页面。点开外链的「前往」会离开本站，目标网站由对方独立运营；内置小玩法仍在本站，不会自动打开，需点「前往」查看——详见<a href="#/disclaimer">外链声明</a>。</p>
         <p>兔洞是 FreeNav 的一个小实验。<a href="https://freenav.net/" target="_blank" rel="noopener noreferrer">去主站逛逛 ↗</a></p>
@@ -957,7 +957,7 @@
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-label', '收藏本站');
     pop.innerHTML = `<p class="bm-title">★ 把「兔洞」收进书签</p>
-      <p class="bm-tip">按 <kbd>${isMac ? '⌘ + D' : 'Ctrl + D'}</kbd> 即可记住本站，下次直接回来 GO。</p>
+      <p class="bm-tip">浏览器不允许网页直接写入书签，按 <kbd>${isMac ? '⌘ + D' : 'Ctrl + D'}</kbd> 就能收进书签栏，下次直接回来 GO。</p>
       <div class="bm-actions"><button type="button" class="btn btn-lime btn-sm" data-action="copy-home">复制本站链接</button><button type="button" class="btn btn-sm" data-action="close-bookmark">知道了</button></div>`;
     document.body.appendChild(pop);
     const r = anchor.getBoundingClientRect();

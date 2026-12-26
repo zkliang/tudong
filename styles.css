@@ -57,7 +57,7 @@ img { max-width: 100%; height: auto; }
   text-transform: uppercase;
   color: var(--signal);
 }
-.hero .eyebrow { margin-top: 2px; font-size: 14px; font-weight: 800; letter-spacing: .16em; }
+.hero .eyebrow { margin-top: 2px; font-size: 16px; font-weight: 800; letter-spacing: .16em; }
 .text-signal { color: var(--signal); }
 .text-lime { color: var(--lime); }
 .text-soft { color: var(--ink-soft); }
