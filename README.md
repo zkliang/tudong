@@ -10,12 +10,12 @@ GO一下，带你逃出信息茧房，随机打开一个未知网站。
 |---|---|
 | `index.html` | 唯一页面，含首屏、SEO/OG 元信息 |
 | `sites/index.html` | 「全部站点」清单页（`/sites/`，纯静态、零 JS）。由 `build-sites-page.mjs` 生成，首页页脚低调入口；每站带「看介绍 →」内链及 ItemList 结构化数据 |
-| `s/<id>/index.html` | 250 个单站静态详情页（`/s/<id>/`，纯静态、零 JS），每页独立 title / description / OG 标签与 BreadcrumbList，承接长尾搜索与微信分享卡。由 `build-site-pages.mjs` 生成 |
+| `s/<id>/index.html` | 全部单站静态详情页（`/s/<id>/`，纯静态、零 JS），每页独立 title / description / OG 标签与 BreadcrumbList，承接长尾搜索与微信分享卡。由 `build-site-pages.mjs` 生成 |
 | `styles.css` | 全站样式与响应式 |
 | `themes.css` / `themes.js` | 日间 / 夜间两套配色切换 |
-| `sites.js` | 站点库：6 个兔洞、21 个细分类、250 个站点（外链 242 + 内置 8） |
+| `sites.js` | 站点库：6 个兔洞、21 个细分类、251 个站点（外链 243 + 内置 8） |
 | `build-sites-page.mjs` | 生成 `sites/index.html` 的脚本（只在改站点后手动运行，运行时不需要） |
-| `build-site-pages.mjs` | 批量生成 250 个 `s/<id>/index.html` 与 `sitemap.xml`（252 条 URL） |
+| `build-site-pages.mjs` | 批量生成全部 `s/<id>/index.html` 与 `sitemap.xml`（253 条 URL） |
 | `analytics.js` | 百度统计接入（已启用，站点 ID 已填；清空 `baiduId` 即完全不加载；首页、目录页、详情页与 404 页统一接入，上报 PV 与前往点击事件） |
 | `404.html` | 自定义中文 404 页（含 viewport、三个出口与统计），替代 GitHub Pages 默认英文页 |
 | `app.js` | 路由、三层洗牌袋抽卡、收藏、投稿、分享、内置小页 |

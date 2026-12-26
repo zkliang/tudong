@@ -63,12 +63,12 @@ const itemList = {
   isPartOf: { '@type': 'WebSite', name: '兔洞', url: `${ORIGIN}/` },
   mainEntity: {
     '@type': 'ItemList',
-    numberOfItems: extSites.length,
-    itemListElement: extSites.map((s, i) => ({
+    numberOfItems: SITES.length,
+    itemListElement: SITES.map((s, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: s.name,
-      url: s.url,
+      url: `${ORIGIN}/s/${s.id}/`,
     })),
   },
 };
