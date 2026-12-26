@@ -118,7 +118,7 @@ window.UB_DATA = {
     { id: 'bricklink', name: 'BrickLink', url: 'https://www.bricklink.com/', category: 'diy', blurb: '乐高零件的全球目录与交易站，连 1980 年那块冷门砖都查得到。', why: '原来积木不是玩具，是一套有编号、有年份的零件学。', uselessLevel: 4, builtin: null },
     { id: 'hackaday', name: 'Hackaday', url: 'https://hackaday.com/', category: 'diy', blurb: '每天几个全球硬核 DIY 项目，从自制卫星到机械键盘。', why: '看完别人的周末，会默默把「我打算休息一下」说得小声点。', uselessLevel: 4, builtin: null },
     { id: 'dfrobot', name: 'DFRobot', url: 'https://www.dfrobot.com.cn/', category: 'diy', blurb: '中文开源硬件与机器人平台，传感器、套件和教程一应俱全。', why: '中文资料齐全，第一次动手不用先过英语这一关。', uselessLevel: 3, builtin: null },
-    { id: 'mechanical-watch', name: 'Mechanical Watch · 拆开一只机械表', url: 'https://ciechanow.ski/mechanical-watch/', category: 'diy', blurb: '把一只正在走的机械表翻过来，推一下滑杆、拧一下发条，看齿轮怎么把滴答声送出来。', why: '拆表最怕弹簧飞出去找不回来，这页偏让你先放胆拧。英文长文，光玩头几张图就值。', uselessLevel: 4, builtin: null },
+    { id: 'mechanical-watch', name: 'Mechanical Watch', url: 'https://ciechanow.ski/mechanical-watch/', category: 'diy', blurb: '把一只正在走的机械表翻过来，推一下滑杆、拧一下发条，看齿轮怎么把滴答声送出来。', why: '拆表最怕弹簧飞出去找不回来，这页偏让你先放胆拧。英文长文，光玩头几张图就值。', uselessLevel: 4, builtin: null },
 
     /* ---------- 09 冷知识 ---------- */
     { id: 'guokr', name: '果壳', url: 'https://www.guokr.com/', category: 'trivia', blurb: '中文泛科技社区，把生活里那些似是而非的说法较真到底。', why: '从「微波炉到底有没有害」到「蚊子为什么专咬你」，都有人认真查文献。', uselessLevel: 3, builtin: null },
