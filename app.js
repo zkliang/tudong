@@ -536,10 +536,6 @@
         </div>
       </article>`;
       }).join('')}</div>` : `<div class="empty-box"><p>还没有投稿草稿。</p><p>第一个未知角落由你来推荐。</p></div>`}
-      <h2 class="sub-head" id="support">请站长喝咖啡</h2>
-      <div class="coffee-qr">
-        <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
-      </div>
     </div>`;
     return { html, title: '我要投稿 · 兔洞' };
   }
