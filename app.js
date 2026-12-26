@@ -40,6 +40,13 @@
 
   const siteOf = (id) => SITES.find((s) => s.id === id);
 
+  // 跑马灯里的数字以数据为准，不写死在 HTML 里，增删站点后自动对上
+  const COUNTS = { sites: SITES.length, holes: HOLES.length, cats: CATEGORIES.length };
+  document.querySelectorAll('[data-c]').forEach((el) => {
+    const v = COUNTS[el.dataset.c];
+    if (v !== undefined) el.textContent = String(v);
+  });
+
   /* ---------- 分层洗牌袋：不是每次独立掷骰子，而是三层「洗牌发牌」 ----------
      1) 兔洞层：6 个洞洗成一副牌逐张抽，抽完再洗 → 任何连续 6 次六个洞各出现一次，相邻两次必不同洞；
      2) 分类层：每个洞内的细分类也洗成一副牌逐张抽 → 同一洞近期两次不会落进同一细分类；
@@ -840,6 +847,35 @@
     });
   }
 
+  /* ---------- 首页跑马灯：把一条事实清单做成真正的无缝循环 ----------
+     旧写法只有一个 388px 的段落却位移 -50%：滑 194px 就跳回，桌面右侧一千多像素是空的。
+     现在按视口宽度复制成「两半」，每半至少铺满一个视口，位移 -50% 时首尾正好接上；
+     速度固定约 70px/s，和屏幕宽度无关。 */
+  function buildMarquee() {
+    const track = $('#marquee-track');
+    if (!track) return;
+    const seg = track.querySelector('.marquee-seg');
+    if (!seg) return;
+    const segW = seg.getBoundingClientRect().width || 1;
+    const viewW = track.parentElement ? track.parentElement.clientWidth : window.innerWidth;
+    const half = Math.max(1, Math.ceil(viewW / segW));
+    const total = half * 2;
+    if (track.dataset.n !== String(total)) {
+      track.innerHTML = seg.outerHTML.repeat(total);
+      track.querySelectorAll('.marquee-seg').forEach((n, i) => { if (i) n.setAttribute('aria-hidden', 'true'); });
+      track.dataset.n = String(total);
+    }
+    track.style.setProperty('--marquee-dur', ((segW * half) / 70).toFixed(1) + 's');
+    track.classList.add('is-ready');
+  }
+
+  let marqueeTimer = 0;
+  window.addEventListener('resize', () => {
+    if (!document.getElementById('marquee-track')) return;
+    clearTimeout(marqueeTimer);
+    marqueeTimer = setTimeout(buildMarquee, 180);
+  });
+
   let firstRender = true;
   function render() {
     if (cleanupView) { cleanupView(); cleanupView = null; }
@@ -851,6 +887,7 @@
     if (path === '/' || path === '') {
       main.innerHTML = homeHTML;
       document.title = TITLE;
+      buildMarquee();
       window.scrollTo(0, 0);
       if (!firstRender) main.focus({ preventScroll: true });
       firstRender = false;

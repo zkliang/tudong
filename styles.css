@@ -189,6 +189,8 @@ img { max-width: 100%; height: auto; }
 .parent-cta { flex: none; padding: 8px 14px; border: 2px solid var(--ink); background: var(--card); box-shadow: 4px 4px 0 var(--ink); font-weight: 800; font-size: 14px; }
 .parent-link:hover .parent-name { color: var(--signal); }
 .parent-link:hover .parent-cta { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+/* 跑马灯：一条「事实清单」。app.js 会把它复制成两段等长内容再启动动画，
+   位移 -50% 时首尾正好接上；没有 JS 时就是一条静态说明，不会半截悬空。 */
 .marquee {
   overflow: hidden;
   border-bottom: 2px solid var(--ink);
@@ -202,8 +204,10 @@ img { max-width: 100%; height: auto; }
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
-  animation: marquee-x 28s linear infinite;
 }
+.marquee-track.is-ready { animation: marquee-x var(--marquee-dur, 30s) linear infinite; }
+.marquee-seg { padding-right: 1.4em; }
+.marquee-seg b { font-weight: 900; font-variant-numeric: tabular-nums; }
 @keyframes marquee-x { to { transform: translate3d(-50%, 0, 0); } }
 
 .section { padding: clamp(48px, 7vw, 88px) 0; border-bottom: 2px solid var(--ink); }
