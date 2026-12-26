@@ -843,39 +843,16 @@
   /* ---------- 首页跑马灯：把全部站点名打乱后无限循环 ----------
      不报数量、也不给入口，只是让人看见「还有这么多没听过的东西」；想去就按 GO。
      整条内容复制成「两半」，每半至少铺满一个视口，位移 -50% 时首尾正好接上；
-     速度固定约 55px/s，和屏幕宽度无关；鼠标悬停暂停，方便看清滑过的那一个。 */
+     速度固定约 55px/s，和屏幕宽度无关。
+     故意不做悬停暂停 / 点击暂停：能停下来看，就能顺着数、顺着找，神秘感就没了；
+     只有系统开启「减少动态效果」时才会静止（无障碍需要）。 */
   let marqueeSegHTML = '';
-  /* 悬停暂停：放上去停、挪开就走，点一下不算暂停。
-     用 pointer 事件而不是 CSS :hover —— 在内嵌预览 / iframe 里鼠标移出后 :hover 可能不解除；
-     再加兜底：指针在跑马灯之外移动、窗口失焦、切到后台，都强制恢复滚动。 */
-  let marqueePaused = false;
-  function setMarqueePaused(v) {
-    if (marqueePaused === v) return;
-    marqueePaused = v;
-    const track = $('#marquee-track');
-    if (track) track.classList.toggle('is-paused', v);
-  }
-  document.addEventListener('pointermove', (e) => {
-    if (!marqueePaused) return;
-    const el = e.target && e.target.nodeType === 1 ? e.target : null;
-    if (!el || !el.closest('.marquee')) setMarqueePaused(false);
-  }, { passive: true });
-  window.addEventListener('blur', () => setMarqueePaused(false));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) setMarqueePaused(false); });
 
   function buildMarquee() {
     const track = $('#marquee-track');
     if (!track) return;
     const seg = track.querySelector('.marquee-seg');
     if (!seg) return;
-    const marquee = track.parentElement;
-    if (marquee && marquee.dataset.hoverBound !== '1') {
-      marquee.dataset.hoverBound = '1';
-      setMarqueePaused(false);
-      marquee.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') setMarqueePaused(true); });
-      marquee.addEventListener('pointerleave', () => setMarqueePaused(false));
-      marquee.addEventListener('pointercancel', () => setMarqueePaused(false));
-    }
     if (!marqueeSegHTML) {
       // 每次加载重新洗一遍顺序：既看不出边界，也没法靠记位置去找
       const names = shuffleInPlace(SITES.map((s) => s.name));

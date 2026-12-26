@@ -206,8 +206,6 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
 }
 .marquee-track.is-ready { animation: marquee-x var(--marquee-dur, 30s) linear infinite; }
-/* 悬停暂停由 app.js 用 pointer 事件加 .is-paused（纯 CSS :hover 在内嵌预览里移出后可能不解除） */
-.marquee-track.is-paused { animation-play-state: paused; }
 .marquee-seg { display: inline-flex; align-items: center; padding-right: .7em; }
 .marquee-seg i { font-style: normal; opacity: .5; padding: 0 .7em; }
 @keyframes marquee-x { to { transform: translate3d(-50%, 0, 0); } }
