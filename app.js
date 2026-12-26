@@ -518,7 +518,7 @@
           <textarea class="textarea" name="blurb" maxlength="80" required placeholder="它到底是个什么？讲清楚，别让人点进去落差太大"></textarea></label>
         <label class="field"><span class="field-label">推荐理由 *</span>
           <textarea class="textarea" name="reason" maxlength="200" required placeholder="你第一次打开它时是什么感受？写清楚才收"></textarea></label>
-        <div class="field"><a class="btn btn-sm" href="coffee-qr.jpg" target="_blank" rel="noopener noreferrer">请站长喝咖啡</a></div>
+        <div class="field"><a class="btn btn-lime coffee-cta" href="coffee-qr.jpg" target="_blank" rel="noopener noreferrer">请站长喝咖啡</a></div>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传；草稿只存本机，发给谁由你决定</span></div>
       </form>
