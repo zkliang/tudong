@@ -501,7 +501,7 @@
       <div class="page-head">
         <p class="eyebrow">SUBMIT · 投稿箱</p>
         <h1 class="page-title">把你撞见的好去处扔进来</h1>
-        <p class="page-sub">只收能让人「原来还有这种东西」的站点。填完生成一段投稿文本，复制后发到 zkl3@msn.com，或直接点「用邮件发送」。</p>
+        <p class="page-sub">只收能让人「原来还有这种东西」的站点。填完点「生成投稿」，再复制文本发到 zkl3@msn.com，或直接点「用邮件发送」。</p>
       </div>
       <form id="submit-form" class="form-grid" novalidate>
         <label class="field"><span class="field-label">网站名称 *</span>
