@@ -143,7 +143,8 @@ const filterJS = `
       if (holes[i].querySelector('.card:not([hidden])')) holes[i].removeAttribute('hidden');
       else holes[i].setAttribute('hidden', '');
     }
-    count.textContent = shown === cards.length ? '共 ' + cards.length + ' 个' : '筛出 ' + shown + ' / ' + cards.length + ' 个';
+    // 不报总数：让「这站到底多大」保持未知，只在筛选时报筛出多少
+    count.textContent = shown === cards.length ? '全部在这儿' : '筛出 ' + shown + ' 个';
     if (shown === 0) empty.removeAttribute('hidden'); else empty.setAttribute('hidden', '');
   }
   q.addEventListener('input', apply);
@@ -208,7 +209,7 @@ ${headerHTML('../')}
         <div class="chips" role="group" aria-label="按洞筛选">
         ${chips}
         </div>
-        <span class="count" id="count" role="status" aria-live="polite">共 ${SITES.length} 个</span>
+        <span class="count" id="count" role="status" aria-live="polite">全部在这儿</span>
       </div>
     </section>
     <div class="empty" id="empty" hidden><p>没搜到对得上的站点。</p><p>换个词，或者点「全部」看看。</p></div>

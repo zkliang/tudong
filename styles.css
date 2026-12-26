@@ -207,7 +207,6 @@ img { max-width: 100%; height: auto; }
 }
 .marquee-track.is-ready { animation: marquee-x var(--marquee-dur, 30s) linear infinite; }
 .marquee-seg { padding-right: 1.4em; }
-.marquee-seg b { font-weight: 900; font-variant-numeric: tabular-nums; }
 @keyframes marquee-x { to { transform: translate3d(-50%, 0, 0); } }
 
 .section { padding: clamp(48px, 7vw, 88px) 0; border-bottom: 2px solid var(--ink); }

@@ -40,13 +40,6 @@
 
   const siteOf = (id) => SITES.find((s) => s.id === id);
 
-  // 跑马灯里的数字以数据为准，不写死在 HTML 里，增删站点后自动对上
-  const COUNTS = { sites: SITES.length, holes: HOLES.length, cats: CATEGORIES.length };
-  document.querySelectorAll('[data-c]').forEach((el) => {
-    const v = COUNTS[el.dataset.c];
-    if (v !== undefined) el.textContent = String(v);
-  });
-
   /* ---------- 分层洗牌袋：不是每次独立掷骰子，而是三层「洗牌发牌」 ----------
      1) 兔洞层：6 个洞洗成一副牌逐张抽，抽完再洗 → 任何连续 6 次六个洞各出现一次，相邻两次必不同洞；
      2) 分类层：每个洞内的细分类也洗成一副牌逐张抽 → 同一洞近期两次不会落进同一细分类；
