@@ -488,8 +488,7 @@
       `扔进：${hole.label}`,
       `未知度：${Number(s.uselessLevel) || 4}/5`,
       `一句话介绍：${s.blurb}`,
-      s.reason ? `推荐理由：${s.reason}` : '',
-      s.coffee ? '请站长喝咖啡：已勾（记一杯）' : ''
+      s.reason ? `推荐理由：${s.reason}` : ''
     ].filter(Boolean).join('\n');
   }
   const submitMailto = (s) => 'mailto:zkl3@msn.com?subject='
@@ -519,15 +518,11 @@
           <textarea class="textarea" name="blurb" maxlength="80" required placeholder="它到底是个什么？讲清楚，别让人点进去落差太大"></textarea></label>
         <label class="field"><span class="field-label">推荐理由 *</span>
           <textarea class="textarea" name="reason" maxlength="200" required placeholder="你第一次打开它时是什么感受？写清楚才收"></textarea></label>
-        <label class="field check-field">
-          <input class="check" type="checkbox" name="coffee">
-          <span class="check-label">请站长喝咖啡（可选）</span>
-          <span class="check-hint">勾一下就记一杯，不勾也照常生成投稿。</span>
-        </label>
+        <div class="field"><a class="btn btn-sm" href="coffee-qr.jpg" target="_blank" rel="noopener noreferrer">请站长喝咖啡</a></div>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="form-foot"><button class="btn btn-signal" type="submit">生成投稿</button><span class="text-soft" style="font-size:12px">不会自动上传；草稿只存本机，发给谁由你决定</span></div>
       </form>
-      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 推荐理由必填；「请站长喝咖啡」纯属自愿，不勾也能投稿</li><li>· 投稿被采纳，站长请你喝回去</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
+      <aside class="aside-note"><h2>投稿须知</h2><ul><li>· 只收真实可打开、内容能对上介绍的站点</li><li>· 不收违法违规、纯带货、需登录付费才能玩的</li><li>· 越陌生越好：个人主页、冷门档案、奇怪小工具都欢迎</li><li>· 投稿不会自动发出：提交后请复制文本发到 zkl3@msn.com，或点「用邮件发送」</li><li>· 推荐理由必填</li><li>· 草稿只存在本机浏览器，随时可删</li></ul></aside>
       <h2 class="sub-head">我的投稿草稿（${mine.length} 条）</h2>
       ${mine.length ? `<div class="site-grid">${mine.map((s) => {
         const hole = holeByKey(s.category);
@@ -541,14 +536,10 @@
         </div>
       </article>`;
       }).join('')}</div>` : `<div class="empty-box"><p>还没有投稿草稿。</p><p>第一个未知角落由你来推荐。</p></div>`}
-      <h2 class="sub-head">支持兔洞</h2>
-      <details class="coffee-tip">
-        <summary>想请站长喝杯咖啡？扫这里 <span class="text-soft">（微信支付 · 完全自愿，与投稿无关）</span></summary>
-        <div class="coffee-qr">
-          <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
-          <p>赏不赏都不影响投稿；要是被采纳，站长请你喝回去。</p>
-        </div>
-      </details>
+      <h2 class="sub-head" id="support">请站长喝咖啡</h2>
+      <div class="coffee-qr">
+        <img src="coffee-qr.jpg" alt="微信支付收款码" width="300" loading="lazy">
+      </div>
     </div>`;
     return { html, title: '我要投稿 · 兔洞' };
   }
@@ -884,8 +875,7 @@
       name, url, blurb,
       reason: String(fd.get('reason') || '').trim(),
       category: String(fd.get('category') || HOLES[0].key),
-      uselessLevel: Number(fd.get('uselessLevel')) || 4,
-      coffee: !!fd.get('coffee')
+      uselessLevel: Number(fd.get('uselessLevel')) || 4
     });
     writeStore(KEYS.sub, state.sub);
     copyText(submitText(state.sub[0])).then((ok) => {
