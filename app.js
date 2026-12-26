@@ -19,6 +19,16 @@
     return source[Math.floor(Math.random() * source.length)];
   };
   const safeUrl = (u) => /^https?:\/\//i.test(String(u).trim());
+  const hexLum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  // 强调色块上的文字：白字 / 墨字取对比度更高的那个，亮珊瑚（#e2483d）这类浅色块也能过 AA
+  const onAccent = (hex) => {
+    const l = hexLum(hex);
+    return 1.05 / (l + 0.05) >= (l + 0.05) / (hexLum('#10131a') + 0.05) ? '#ffffff' : '#10131a';
+  };
   const domainOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'unknown'; } };
 
   const { CATEGORIES, SITES, HOLES } = window.UB_DATA;
@@ -144,7 +154,7 @@
     auto: readStore(KEYS.auto, false)
   };
   if (typeof state.auto !== 'boolean') state.auto = false;
-  const TITLE = '兔洞 · GO一下，带你逃出信息茧房';
+  const TITLE = '兔洞 · GO 一下，带你逃出信息茧房';
   const main = $('#main');
   // 预览面板回写可能注入编辑器属性和固定内联字号，保存首屏时先净化，避免污染运行时
   const homeHTML = main.innerHTML
@@ -211,7 +221,7 @@
     const base = location.href.split(/[?#]/)[0];
     const text = site
       ? `我在「兔洞」抽到了 ${site.name}——${site.blurb}\n\n点开就是这张卡：${base}s/${encodeURIComponent(site.id)}/`
-      : `「GO一下，带你逃出信息茧房，随机打开一个未知网站。」来「兔洞」，随便掉进一个：${base}`;
+      : `「GO 一下，带你逃出信息茧房，随机打开一个未知网站。」来「兔洞」，随便掉进一个：${base}`;
     copyText(text).then((ok) => toast(ok ? '分享文案已复制' : manualCopyHint()));
   }
 
@@ -259,7 +269,7 @@
     const faved = state.fav.some((f) => f.id === site.id); // 旧收藏记录可能缺 savedAt，按钮状态以收藏列表为准
     return `<article class="site-card">
       <div class="site-card-head">
-        <span class="blind-badge" style="background:${hole.accent};color:var(--on-accent)">${esc(hole.label)}</span>
+        <span class="blind-badge" style="background:${hole.accent};color:${onAccent(hole.accent)}">${esc(hole.label)}</span>
         ${savedAt ? favAgeHTML(savedAt) : ''}
       </div>
       <h3>${esc(site.name)}</h3>
@@ -328,6 +338,17 @@
 
     const mount = (root) => {
       const stage = $('#blind-stage', root);
+      // 洞口胶囊在手机上横向溢出时，右侧渐隐提示「还能往右滑」；滑到底即恢复
+      const pillRow = $('.pill-row', root);
+      const syncMask = () => {
+        if (!pillRow) return;
+        pillRow.classList.toggle('is-scrollable', pillRow.scrollWidth - pillRow.clientWidth - pillRow.scrollLeft > 2);
+      };
+      if (pillRow) {
+        pillRow.addEventListener('scroll', syncMask, { passive: true });
+        window.addEventListener('resize', syncMask);
+        syncMask();
+      }
       const isFav = () => !!current && state.fav.some((f) => f.id === current.id);
       const stopTick = () => { clearTimeout(tickTimer); tickTimer = 0; };
       const firedHint = '已在新标签打开 · 没反应就点「前往」，或允许本站弹窗';
@@ -371,7 +392,7 @@
         stage.innerHTML = `<div class="blind-card">
           ${isShared ? '<p class="blind-share-hint">有人把这张卡发给了你</p>' : ''}
           <div role="status" aria-live="polite" aria-atomic="true">
-            <span class="blind-badge" style="background:${c.accent};color:var(--on-accent)">${esc(c.label)}</span>
+            <span class="blind-badge" style="background:${c.accent};color:${onAccent(c.accent)}">${esc(c.label)}</span>
             <h2>${esc(current.name)}</h2>
             <p class="blind-domain">${esc(isBuiltin ? '兔洞内置小玩法' : domainOf(current.url))}</p>
             <p class="blind-blurb">${esc(current.blurb)}</p>
@@ -456,7 +477,13 @@
       } else {
         scheduleSpin(900);
       }
-      return () => { disposed = true; clearTimeout(spinTimer); stopTick(); pageController = null; };
+      return () => {
+        disposed = true;
+        clearTimeout(spinTimer);
+        stopTick();
+        if (pillRow) window.removeEventListener('resize', syncMask);
+        pageController = null;
+      };
     };
     return { html, title: '往下掉 · 兔洞', mount };
   }
@@ -527,7 +554,7 @@
       ${mine.length ? `<div class="site-grid">${mine.map((s) => {
         const hole = holeByKey(s.category);
         return `<article class="site-card">
-        <div class="site-card-head"><span class="blind-badge" style="background:${hole.accent};color:var(--on-accent)">${esc(hole.label)}</span><span class="mono text-soft" style="font-size:11px">草稿 · 未发送</span></div>
+        <div class="site-card-head"><span class="blind-badge" style="background:${hole.accent};color:${onAccent(hole.accent)}">${esc(hole.label)}</span><span class="mono text-soft" style="font-size:11px">草稿 · 未发送</span></div>
         <h3>${esc(s.name)}</h3><p>${esc(s.blurb)}</p>
         <div class="site-card-actions">
           <button type="button" class="btn btn-lime btn-sm" data-action="copy-sub" data-id="${esc(s.id)}">复制投稿内容</button>
@@ -549,7 +576,7 @@
         <p>我们想做一台「反推荐机器」：不预先告诉你里面有什么，只把洞口摆在这儿。点一下 GO，真掉下去了，却可能让你愣一下。</p>
         <h2>我们怎么运作</h2>
         <ul><li>不用登录，不问你兴趣，也没有「你可能感兴趣」；下一个看到什么，只由洗牌决定。</li><li>收藏和投稿草稿只存在你自己的浏览器里，不上传服务器；换设备或清缓存会丢。</li><li>打开很快：没有外部字体，也不加载外链图片。</li></ul>
-        <p>没有信息流，也不卖你的数据；访问统计只用来看整体访问量和点击，不参与推荐，细节见<a href="#/disclaimer">外链声明</a>。</p>
+        <p>没有信息流，也不卖你的数据；访问统计只用来看整体访问量和点击，不参与推荐，记什么、怎么关掉都写在<a href="./privacy/">隐私说明</a>里。</p>
         <h2>外链说明</h2>
         <p>兔洞只做索引和跳转，不生产、不托管外面的页面。外链由对方独立运营，内置小玩法留在本站——详见<a href="#/disclaimer">外链声明</a>。</p>
         <p>兔洞是 FreeNav 的一个小实验。<a href="https://freenav.net/" target="_blank" rel="noopener noreferrer">去主站逛逛 ↗</a></p>
@@ -578,7 +605,7 @@
         <h2>本站自己的数据</h2>
         <ul>
           <li>收藏和投稿草稿只存在你自己的浏览器里，不会上传；换设备或清缓存会丢。</li>
-          <li>本站用百度统计看整体访问量和点击，不用来决定你看到什么，也不做用户画像或广告定向。统计脚本可能写入 Cookie，可在浏览器里清除或屏蔽，不影响抽卡、收藏与投稿。</li>
+          <li>本站用百度统计看整体访问量和点击，不用来决定你看到什么，也不做用户画像或广告定向。它会写入 Cookie；在浏览器里清除或屏蔽、或开启「请勿跟踪」，都不影响抽卡、收藏与投稿。细节见<a href="./privacy/">隐私说明</a>。</li>
           <li>如有广告或联盟推广，会明确标注「广告 / 赞助」，只放在固定角落，不混入随机抽取结果。</li>
         </ul>
         <p class="text-soft" style="font-size:13px">最后更新：2026-12-26</p>

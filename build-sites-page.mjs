@@ -1,10 +1,11 @@
 /* 生成「全部站点」清单页：sites/index.html
    用法：node build-sites-page.mjs
-   数据只来自 sites.js 的 UB_DATA；产出为纯静态 HTML，零 JS、零外部请求。
-   新增/删除站点后重跑本脚本即可同步清单页。 */
+   数据只来自 sites.js 的 UB_DATA；样式/主题/页头页脚来自 design.mjs。
+   页面带本地搜索与按洞筛选（纯内联脚本，零外部请求、零依赖）。 */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tokenCSS, themeBootJS, themeSwitchJS, staticCSS, headerHTML, footerHTML, FAVICON, TOKENS } from './design.mjs';
 
 const ORIGIN = 'https://hole.freenav.net';
 const root = dirname(fileURLToPath(import.meta.url));
@@ -17,7 +18,6 @@ const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-/* 把洞的强调色分别调成在浅底 / 深底上都达到 WCAG AA（≥4.6:1）的文字色 */
 const lum = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -39,19 +39,21 @@ const ensureContrast = (hex, bg, toward) => {
   }
   return out;
 };
-const LIGHT_BG = '#f4f1e8';
-const DARK_BG = '#15130f';
+const LIGHT_BG = TOKENS.light.paper;
+const DARK_BG = TOKENS.dark.paper;
 
 const catByKey = new Map(CATEGORIES.map((c) => [c.key, c]));
 const holeOfSite = new Map();
-for (const h of HOLES) {
-  for (const k of h.cats) holeOfSite.set(k, h);
-}
+for (const h of HOLES) for (const k of h.cats) holeOfSite.set(k, h);
 
 const missing = SITES.filter((s) => !catByKey.has(s.category) || !holeOfSite.has(s.category));
 if (missing.length) {
   throw new Error('存在未挂到任何洞的站点：' + missing.map((s) => s.id).join(', '));
 }
+
+const domainOf = (url) => {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+};
 
 const extSites = SITES.filter((s) => !s.builtin);
 const itemList = {
@@ -73,9 +75,8 @@ const itemList = {
   },
 };
 
-const jumpLinks = HOLES.map((h) =>
-  `<a class="pill" href="#hole-${esc(h.key)}"><i style="background:${h.accent}" aria-hidden="true"></i>${esc(h.label)}</a>`
-).join('\n      ');
+const chips = `<button type="button" class="chip" data-filter-hole="" aria-pressed="true">全部</button>
+        ${HOLES.map((h) => `<button type="button" class="chip" data-filter-hole="${esc(h.key)}" aria-pressed="false"><i style="background:${h.accent}" aria-hidden="true"></i>${esc(h.label)}</button>`).join('\n        ')}`;
 
 const sections = HOLES.map((h, hi) => {
   const cats = h.cats.map((key) => {
@@ -86,7 +87,9 @@ const sections = HOLES.map((h, hi) => {
       const href = s.builtin ? `../#/mini/${esc(s.builtin)}` : s.url;
       const attrs = s.builtin ? '' : ' target="_blank" rel="noopener noreferrer"';
       const tag = s.builtin ? '<span class="mini-tag">站内彩蛋</span>' : '<span class="arrow" aria-hidden="true">↗</span>';
-      return `<li class="card"><a class="name" href="${esc(href)}"${attrs}>${esc(s.name)}${tag}</a><p class="blurb">${esc(s.blurb)}</p><a class="detail" href="../s/${encodeURIComponent(s.id)}/">看介绍 →</a></li>`;
+      const haystack = [s.name, s.blurb, s.why || '', c.label, c.desc, h.label, s.builtin ? '内置 小玩法' : domainOf(s.url)]
+        .join(' ').toLowerCase();
+      return `<li class="card" data-hole="${esc(h.key)}" data-s="${esc(haystack)}"><a class="name" href="${esc(href)}"${attrs}>${esc(s.name)}${tag}</a><p class="blurb">${esc(s.blurb)}</p><a class="detail" href="../s/${encodeURIComponent(s.id)}/">看介绍 →</a></li>`;
     }).join('\n          ');
     return `
       <div class="cat">
@@ -98,7 +101,7 @@ const sections = HOLES.map((h, hi) => {
   }).join('');
 
   return `
-    <section class="hole" id="hole-${esc(h.key)}" style="--accent:${h.accent};--accent-l:${ensureContrast(h.accent, LIGHT_BG, 0)};--accent-d:${ensureContrast(h.accent, DARK_BG, 255)}" aria-labelledby="h-${esc(h.key)}">
+    <section class="hole" id="hole-${esc(h.key)}" style="--accent-bar:${h.accent};--accent-ink-l:${ensureContrast(h.accent, LIGHT_BG, 0)};--accent-ink-d:${ensureContrast(h.accent, DARK_BG, 255)};--accent-ink:var(--accent-ink-l)" aria-labelledby="h-${esc(h.key)}">
       <div class="hole-head">
         <span class="hole-no" aria-hidden="true">${String(hi + 1).padStart(2, '0')}</span>
         <div>
@@ -109,6 +112,56 @@ const sections = HOLES.map((h, hi) => {
     </section>`;
 }).join('\n');
 
+const filterJS = `
+(function () {
+  var q = document.getElementById('q');
+  var chips = [].slice.call(document.querySelectorAll('[data-filter-hole]'));
+  var cards = [].slice.call(document.querySelectorAll('.card[data-s]'));
+  var cats = [].slice.call(document.querySelectorAll('.cat'));
+  var holes = [].slice.call(document.querySelectorAll('.hole'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var active = '';
+  function apply() {
+    var raw = (q.value || '').trim().toLowerCase();
+    var terms = raw ? raw.split(/\\s+/) : [];
+    var shown = 0, i, j, ok, s;
+    for (i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      ok = !active || c.getAttribute('data-hole') === active;
+      if (ok) {
+        s = c.getAttribute('data-s');
+        for (j = 0; j < terms.length; j++) { if (s.indexOf(terms[j]) < 0) { ok = false; break; } }
+      }
+      if (ok) { c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden', ''); }
+    }
+    for (i = 0; i < cats.length; i++) {
+      if (cats[i].querySelector('.card:not([hidden])')) cats[i].removeAttribute('hidden');
+      else cats[i].setAttribute('hidden', '');
+    }
+    for (i = 0; i < holes.length; i++) {
+      if (holes[i].querySelector('.card:not([hidden])')) holes[i].removeAttribute('hidden');
+      else holes[i].setAttribute('hidden', '');
+    }
+    count.textContent = shown === cards.length ? '共 ' + cards.length + ' 个' : '筛出 ' + shown + ' / ' + cards.length + ' 个';
+    if (shown === 0) empty.removeAttribute('hidden'); else empty.setAttribute('hidden', '');
+  }
+  q.addEventListener('input', apply);
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      var k = ch.getAttribute('data-filter-hole');
+      active = active === k ? '' : k;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-filter-hole') === active)); });
+      apply();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    else if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; apply(); q.blur(); }
+  });
+  apply();
+})();`;
+
 const html = `<!DOCTYPE html>
 <!-- 本文件由 build-sites-page.mjs 从 sites.js 生成；改站点请改 sites.js 后重跑脚本，不要手改本文件。 -->
 <html lang="zh-CN">
@@ -118,7 +171,8 @@ const html = `<!DOCTYPE html>
   <meta name="description" content="兔洞全部站点清单：六个洞里所有站点，全摊在这里。剧透预警：想保留盲盒的未知感，别久留。">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="${TOKENS.light.paper}">
+  <script>${themeBootJS}</script>
   <link rel="canonical" href="${ORIGIN}/sites/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="兔洞">
@@ -132,96 +186,16 @@ const html = `<!DOCTYPE html>
   <meta name="twitter:description" content="六个洞里的所有站点都摊在这里。剧透预警：想保留盲盒的未知感，别久留。">
   <meta name="twitter:image" content="${ORIGIN}/og-cover.png">
   <title>全部站点 · 兔洞</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23d8ff4f' stroke='%2317150f' stroke-width='2.5'/%3E%3Cellipse cx='16' cy='20.5' rx='10' ry='5.8' fill='%2317150f'/%3E%3Cellipse cx='16' cy='20.5' rx='6.6' ry='3.7' fill='%23d8ff4f'/%3E%3Cellipse cx='16' cy='20.5' rx='3.6' ry='2' fill='%2317150f'/%3E%3Ccircle cx='16' cy='9' r='2.4' fill='%23e2483d'/%3E%3C/svg%3E">
+  <link rel="icon" href="${FAVICON}">
   <script type="application/ld+json">${JSON.stringify(itemList).replace(/</g, '\\u003c')}</script>
   <style>
-    :root {
-      --paper: #f4f1e8; --card: #fbf9f2; --ink: #17150f; --ink-soft: #5c584c; --line: #d4cfc0;
-      --signal: #c8342a; --lime: #d8ff4f;
-      --font-display: "Arial Black", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-      --font-body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --paper: #15130f; --card: #1e1b16; --ink: #f2eee2; --ink-soft: #a39d8d; --line: #332f28; }
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    h1, h2, h3, p, ul { margin: 0; }
-    ul { padding: 0; list-style: none; }
-    :focus-visible { outline: 3px solid #2b5cff; outline-offset: 3px; }
-    .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
-
-    .bar { border-bottom: 1px solid var(--line); background: var(--paper); }
-    .bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 900; font-size: 18px; letter-spacing: .02em; }
-    .brand svg { display: block; }
-    .back { font-size: 13px; font-weight: 600; padding: 7px 14px; border: 1.5px solid var(--ink); border-radius: 999px; white-space: nowrap; }
-    .back:hover { background: var(--ink); color: var(--paper); }
-
-    .hero { padding: 52px 0 8px; }
-    .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-weight: 700; }
-    .hero h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(34px, 6vw, 58px); line-height: 1.08; letter-spacing: -.01em; margin-top: 10px; }
-    .lead { margin-top: 18px; max-width: 680px; font-size: 16px; color: var(--ink-soft); }
-    .spoiler { margin-top: 20px; max-width: 680px; padding: 12px 16px; border-left: 4px solid var(--signal); background: var(--card); font-size: 13.5px; line-height: 1.65; border-radius: 0 10px 10px 0; }
-
-    .jump { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .jump-label { font-size: 12px; font-family: var(--font-mono); color: var(--ink-soft); margin-right: 2px; }
-    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; background: var(--card); }
-    .pill:hover { border-color: var(--ink); }
-    .pill i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-
-    .hole { margin-top: 52px; border-top: 4px solid var(--accent); padding-top: 18px; scroll-margin-top: 16px; --accent-ink: var(--accent-l); }
-    @media (prefers-color-scheme: dark) { .hole { --accent-ink: var(--accent-d); } }
-    .hole-head { display: flex; align-items: baseline; gap: 12px; }
-    .hole-no { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-ink); flex: none; }
-    .hole-head h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.12; }
-    .hole-desc { margin-top: 2px; font-size: 14px; color: var(--ink-soft); }
-
-    .cat { margin-top: 26px; }
-    .cat-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 15px; font-weight: 700; }
-    .cat-head i { width: 8px; height: 8px; border-radius: 50%; flex: none; transform: translateY(-1px); }
-    .cat-desc { font-size: 13px; font-weight: 400; color: var(--ink-soft); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 15px; transition: border-color .16s ease, transform .16s ease; }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .name { display: flex; align-items: baseline; gap: 6px; font-weight: 700; font-size: 15px; line-height: 1.35; }
-    .name:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
-    .arrow { font-size: 12px; font-weight: 400; color: var(--ink-soft); flex: none; }
-    .mini-tag { flex: none; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--ink); color: var(--paper); }
-    .blurb { margin-top: 6px; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
-    .detail { display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent-ink); }
-    .detail:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    .foot { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 44px; font-size: 12px; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-    .foot a { text-decoration: underline; text-underline-offset: 3px; }
-    .foot a:hover { color: var(--ink); }
-
-    @media (max-width: 600px) {
-      .wrap { width: calc(100% - 28px); }
-      .hero { padding-top: 34px; }
-      .grid { grid-template-columns: 1fr; }
-      .hole { margin-top: 42px; }
-      .back { padding: 6px 11px; font-size: 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card { transition: none; }
-      .card:hover { transform: none; }
-    }
+${tokenCSS()}
+${staticCSS}
   </style>
   <script defer src="../analytics.js"></script>
 </head>
 <body>
-  <header class="bar">
-    <div class="wrap bar-inner">
-      <a class="brand" href="../" aria-label="回到兔洞首页">
-        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="11" ry="6" fill="currentColor"></ellipse><ellipse cx="16" cy="21" rx="7" ry="3.7" fill="#d8ff4f"></ellipse><ellipse cx="16" cy="21" rx="3.7" ry="2" fill="currentColor"></ellipse><circle cx="16" cy="9" r="2.6" fill="#c8342a"></circle></svg>
-        <span>兔洞</span>
-      </a>
-      <a class="back" href="../">← 回洞口</a>
-    </div>
-  </header>
+${headerHTML('../')}
 
   <main class="wrap">
     <section class="hero">
@@ -229,16 +203,21 @@ const html = `<!DOCTYPE html>
       <h1>洞里的东西，<br>都摊在这儿了。</h1>
       <p class="lead">给好奇过头的人看的清单：六个洞里所有站点，全在下面。</p>
       <p class="spoiler"><strong>剧透预警：</strong>看完这一页，点 GO 之前「不知道会掉进哪」的惊喜会少一大半。想留着，就关掉它。</p>
-      <nav class="jump" aria-label="跳到某个洞"><span class="jump-label">跳到</span>
-      ${jumpLinks}</nav>
+      <div class="filters">
+        <label class="search"><input id="q" type="search" autocomplete="off" aria-label="搜索站点" placeholder="搜站点名、介绍或分类，按 / 聚焦"></label>
+        <div class="chips" role="group" aria-label="按洞筛选">
+        ${chips}
+        </div>
+        <span class="count" id="count" role="status" aria-live="polite">共 ${SITES.length} 个</span>
+      </div>
     </section>
+    <div class="empty" id="empty" hidden><p>没搜到对得上的站点。</p><p>换个词，或者点「全部」看看。</p></div>
 ${sections}
   </main>
 
-  <footer class="foot wrap">
-    <span>✳ 兔洞 · <a href="../#/disclaimer">外链声明</a> · <a href="../#/about">关于</a></span>
-    <span><a href="../#/random">再 GO 一次 →</a></span>
-  </footer>
+${footerHTML('../')}
+  <script>${filterJS}</script>
+  <script>${themeSwitchJS}</script>
 </body>
 </html>
 `;

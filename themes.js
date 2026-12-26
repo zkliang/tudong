@@ -19,8 +19,8 @@
 
   function apply(name, silent, persist) {
     const theme = THEMES[name] ? name : 'light';
-    if (theme === 'light') delete document.body.dataset.theme;
-    else document.body.dataset.theme = theme;
+    // 写在 <html> 上，和静态页 / 首屏内联脚本用同一个属性与同一个存储键，切页不再跳回系统色
+    document.documentElement.setAttribute('data-theme', theme);
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = THEMES[theme].themeColor;

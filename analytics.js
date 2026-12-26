@@ -2,7 +2,8 @@
    已启用：站点 ID 为 https://hole.freenav.net/ 在百度统计后台新建站点时生成。
    上报内容：页面访问量（PV）与「前往站点」点击事件（只记所属洞、手动/自动、外链/内置，不记站点 id）。
    不主动上报任何个人身份信息；网页里的外链均带 noreferrer，跳转时不发送来源页地址。
-   把 baiduId 清空即可完全停用，页面不再加载任何第三方脚本、不写统计 Cookie。 */
+   用户开启「请勿跟踪（DNT）」或「全局隐私控制（GPC）」时不加载任何第三方脚本、不写统计 Cookie。
+   说明见 /privacy/；把 baiduId 清空也可完全停用。 */
 window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '1ae6acf2fc4c5e43cf74268acd09b80e' };
 
 (function () {
@@ -10,6 +11,11 @@ window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '1ae6acf2fc4c5e43cf74268
   var id = String(cfg.baiduId || '').replace(/[^a-f0-9]/gi, '');
   var api = { enabled: false, openSite: function () {} };
   window.UB_STATS = api;
+
+  // 尊重 DNT / GPC：命中即完全不加载，后续 api 都是空操作
+  var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1';
+  var gpc = navigator.globalPrivacyControl === true;
+  if (dnt || gpc) return;
 
   // 未配置 ID 或非 http(s) 环境（本地 file:// 预览）→ 不加载
   if (!/^[a-f0-9]{16,40}$/i.test(id)) return;
