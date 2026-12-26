@@ -840,25 +840,35 @@
     });
   }
 
-  /* ---------- 首页跑马灯：把一条事实清单做成真正的无缝循环 ----------
-     旧写法只有一个 388px 的段落却位移 -50%：滑 194px 就跳回，桌面右侧一千多像素是空的。
-     现在按视口宽度复制成「两半」，每半至少铺满一个视口，位移 -50% 时首尾正好接上；
-     速度固定约 70px/s，和屏幕宽度无关。 */
+  /* ---------- 首页跑马灯：把全部站点名打乱后无限循环 ----------
+     不报数量、也不给入口，只是让人看见「还有这么多没听过的东西」；想去就按 GO。
+     整条内容复制成「两半」，每半至少铺满一个视口，位移 -50% 时首尾正好接上；
+     速度固定约 55px/s，和屏幕宽度无关；鼠标悬停暂停，方便看清滑过的那一个。 */
+  let marqueeSegHTML = '';
   function buildMarquee() {
     const track = $('#marquee-track');
     if (!track) return;
     const seg = track.querySelector('.marquee-seg');
     if (!seg) return;
+    if (!marqueeSegHTML) {
+      // 每次加载重新洗一遍顺序：既看不出边界，也没法靠记位置去找
+      const names = shuffleInPlace(SITES.map((s) => s.name));
+      marqueeSegHTML = names.map((n) => `<span>${esc(n)}</span>`).join('<i>✳</i>') + '<i>✳</i>';
+    }
+    if (seg.dataset.names !== '1') {
+      seg.innerHTML = marqueeSegHTML;
+      seg.dataset.names = '1';
+      track.dataset.n = '';
+    }
     const segW = seg.getBoundingClientRect().width || 1;
     const viewW = track.parentElement ? track.parentElement.clientWidth : window.innerWidth;
     const half = Math.max(1, Math.ceil(viewW / segW));
     const total = half * 2;
     if (track.dataset.n !== String(total)) {
       track.innerHTML = seg.outerHTML.repeat(total);
-      track.querySelectorAll('.marquee-seg').forEach((n, i) => { if (i) n.setAttribute('aria-hidden', 'true'); });
       track.dataset.n = String(total);
     }
-    track.style.setProperty('--marquee-dur', ((segW * half) / 70).toFixed(1) + 's');
+    track.style.setProperty('--marquee-dur', ((segW * half) / 55).toFixed(1) + 's');
     track.classList.add('is-ready');
   }
 

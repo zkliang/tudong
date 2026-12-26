@@ -206,7 +206,12 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
 }
 .marquee-track.is-ready { animation: marquee-x var(--marquee-dur, 30s) linear infinite; }
-.marquee-seg { padding-right: 1.4em; }
+/* 鼠标悬停暂停，方便看清滑过的那一个；触屏没有 hover，不生效 */
+@media (hover: hover) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+.marquee-seg { display: inline-flex; align-items: center; padding-right: .7em; }
+.marquee-seg i { font-style: normal; opacity: .5; padding: 0 .7em; }
 @keyframes marquee-x { to { transform: translate3d(-50%, 0, 0); } }
 
 .section { padding: clamp(48px, 7vw, 88px) 0; border-bottom: 2px solid var(--ink); }
