@@ -1,4 +1,4 @@
-/* 站点库 · 6 个兔洞，251 个实测可访问站点（外链 243 + 内置 8，中文向站占比过半）。
+/* 站点库 · 6 个兔洞，254 个实测可访问站点（外链 246 + 内置 8，中文向站占比过半）。
    CATEGORIES 是后台细分类，只用于分散抽样与徽章配色，前台不展示清单；
    扩充只需按同样格式往 SITES 里加一行；url 为空且 builtin 非空表示内置小页。
    新分类必须同时加进某个 HOLES.cats，否则抽样会落错洞。
@@ -345,6 +345,12 @@ window.UB_DATA = {
     { id: 'cfh', name: '中国自然标本馆', url: 'https://www.cfh.ac.cn/', category: 'animal', blurb: '中文物种与标本图库，网友拍的野外照片一张张挂着。', why: '搜一种路边常见的草，会翻出几十张别人蹲着拍的照。', uselessLevel: 4, builtin: null },
     { id: 'wwfchina', name: 'WWF 中国', url: 'https://www.wwfchina.org/', category: 'animal', blurb: '中文自然保护站点，把物种、栖息地和项目讲成能读完的故事。', why: '原来保护一件事，要先从认得出它开始。', uselessLevel: 3, builtin: null },
     { id: 'hnmuseum', name: '湖南博物院', url: 'https://www.hnmuseum.com/', category: 'museum', blurb: '把马王堆那批东西做成可看的中文数字展，一件件点开都有来处。', why: '两千年前的一只漆器，比很多新展更会讲故事。', uselessLevel: 3, builtin: null },
-    { id: 'njmuseum', name: '南京博物院', url: 'https://www.njmuseum.com/', category: 'museum', blurb: '中文数字馆藏与展览页，民国馆那一整条街被搬进了网页。', why: '不用出门，也能在一条老街上逛完一个下午。', uselessLevel: 3, builtin: null }
+    { id: 'njmuseum', name: '南京博物院', url: 'https://www.njmuseum.com/', category: 'museum', blurb: '中文数字馆藏与展览页，民国馆那一整条街被搬进了网页。', why: '不用出门，也能在一条老街上逛完一个下午。', uselessLevel: 3, builtin: null },
+
+    /* ---------- FreeNav 双收录（2027-01-01 起，收回来的新收录同步进兔洞） ---------- */
+    { id: 'imgai', name: 'ImgAI', url: 'https://imgai.ai/', category: 'ai', blurb: '网页端的 AI 图像与视频创作工具：文生图、图片编辑、视频生成，还有免费的 Video to GIF 等小工具。', why: '把一段视频拖进去就能转成 GIF 的免费小工具，打开就能用。', uselessLevel: 3, builtin: null },
+    { id: 'nolatranslator', name: 'Nola Translator', url: 'https://www.nolax.org/', category: 'ai', blurb: '开源的实时翻译桌面应用 + 浏览器扩展：视频双语字幕、会议口译、屏幕与漫画翻译，可用本地模型或自己的 API。', why: '开着字幕就能把一场外语视频看下来，还能自己换本地模型。', uselessLevel: 3, builtin: null },
+    { id: 'justseconds', name: 'JustSeconds', url: 'https://justseconds.app/zh-cn', category: 'software', blurb: '浏览器里传大文件：传上去拿到一个链接，对方七天内点开就能下，不用同时在线、不用注册。', why: '当网盘嫌麻烦、又不想装软件时，把链接丢给对面就行了。', uselessLevel: 3, builtin: null }
+
   ]
 };
