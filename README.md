@@ -14,7 +14,7 @@ GO 一下，带你逃出信息茧房，随机打开一个未知网站。
 | `styles.css` | 首页样式与响应式 |
 | `design.mjs` | 构建期共享设计基座：颜色变量（浅/深）、字体栈、主题首屏脚本、主题切换器、页头/页脚、静态页共用样式。详情页 / 目录页 / 隐私页 / 404 都从这里内联，保证与首页同一套视觉 |
 | `themes.css` / `themes.js` | 日间 / 夜间两套配色切换 |
-| `sites.js` | 站点库：6 个兔洞、21 个细分类、280 个站点（外链 272 + 内置 8） |
+| `sites.js` | 站点库：6 个兔洞、21 个细分类、281 个站点（外链 273 + 内置 8） |
 | `build-sites-page.mjs` | 生成 `sites/index.html` 的脚本（只在改站点后手动运行，运行时不需要） |
 | `build-site-pages.mjs` | 批量生成全部 `s/<id>/index.html` 与 `sitemap.xml`（254 条 URL） |
 | `build-misc-pages.mjs` | 生成 `privacy/index.html`（隐私说明）与 `404.html` |

@@ -1,4 +1,4 @@
-/* 站点库 · 6 个兔洞，280 个实测可访问站点（外链 272 + 内置 8，中文向站占比过半）。
+/* 站点库 · 6 个兔洞，281 个实测可访问站点（外链 273 + 内置 8，中文向站占比过半）。
    CATEGORIES 是后台细分类，只用于分散抽样与徽章配色，前台不展示清单；
    扩充只需按同样格式往 SITES 里加一行；url 为空且 builtin 非空表示内置小页。
    新分类必须同时加进某个 HOLES.cats，否则抽样会落错洞。
@@ -380,7 +380,10 @@ window.UB_DATA = {
     { id: 'akii', name: 'Akii', url: 'https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer', category: 'software', blurb: '开源的 Claude Code 插件：12 skills / 5 agents / 3 commands，做网站 SEO 审计、内容规划与链接检查。', why: '把 SEO 的活交给一个 Claude Code 插件试试。', uselessLevel: 3, builtin: null },
 
     /* ---------- FreeNav 双收录：OmniGet ---------- */
-    { id: 'omniget', name: 'OmniGet', url: 'https://getomniget.com/zh', category: 'software', blurb: '免费开源的桌面下载器：视频、音频、图片、种子与直链文件放在同一个界面里管理，支持 yt-dlp，还带本地 MCP 服务器。', why: '把想存的东西都丢给它——视频、种子、直链，一个窗口慢慢下。', uselessLevel: 3, builtin: null }
+    { id: 'omniget', name: 'OmniGet', url: 'https://getomniget.com/zh', category: 'software', blurb: '免费开源的桌面下载器：视频、音频、图片、种子与直链文件放在同一个界面里管理，支持 yt-dlp，还带本地 MCP 服务器。', why: '把想存的东西都丢给它——视频、种子、直链，一个窗口慢慢下。', uselessLevel: 3, builtin: null },
+
+    /* ---------- FreeNav 双收录：回款逾期速查器 ---------- */
+    { id: 'huikuan', name: '回款逾期速查器', url: 'https://yanhaoliu.pocketsflow.com/6b35af5e0cf00ed072a600e0', category: 'software', blurb: '小微经营者的离线小工具：录入最多 10 笔订单的应收、已收和到期日，算出未收、逾期金额、逾期天数与账龄。', why: '不用装软件、不用上传账单，解压一个网页就把账对上。', uselessLevel: 3, builtin: null }
 
   ]
 };
