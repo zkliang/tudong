@@ -1,4 +1,4 @@
-/* 站点库 · 6 个兔洞，254 个实测可访问站点（外链 246 + 内置 8，中文向站占比过半）。
+/* 站点库 · 6 个兔洞，279 个实测可访问站点（外链 271 + 内置 8，中文向站占比过半）。
    CATEGORIES 是后台细分类，只用于分散抽样与徽章配色，前台不展示清单；
    扩充只需按同样格式往 SITES 里加一行；url 为空且 builtin 非空表示内置小页。
    新分类必须同时加进某个 HOLES.cats，否则抽样会落错洞。
@@ -350,7 +350,34 @@ window.UB_DATA = {
     /* ---------- FreeNav 双收录（2027-01-01 起，收回来的新收录同步进兔洞） ---------- */
     { id: 'imgai', name: 'ImgAI', url: 'https://imgai.ai/', category: 'ai', blurb: '网页端的 AI 图像与视频创作工具：文生图、图片编辑、视频生成，还有免费的 Video to GIF 等小工具。', why: '把一段视频拖进去就能转成 GIF 的免费小工具，打开就能用。', uselessLevel: 3, builtin: null },
     { id: 'nolatranslator', name: 'Nola Translator', url: 'https://www.nolax.org/', category: 'ai', blurb: '开源的实时翻译桌面应用 + 浏览器扩展：视频双语字幕、会议口译、屏幕与漫画翻译，可用本地模型或自己的 API。', why: '开着字幕就能把一场外语视频看下来，还能自己换本地模型。', uselessLevel: 3, builtin: null },
-    { id: 'justseconds', name: 'JustSeconds', url: 'https://justseconds.app/zh-cn', category: 'software', blurb: '浏览器里传大文件：传上去拿到一个链接，对方七天内点开就能下，不用同时在线、不用注册。', why: '当网盘嫌麻烦、又不想装软件时，把链接丢给对面就行了。', uselessLevel: 3, builtin: null }
+    { id: 'justseconds', name: 'JustSeconds', url: 'https://justseconds.app/zh-cn', category: 'software', blurb: '浏览器里传大文件：传上去拿到一个链接，对方七天内点开就能下，不用同时在线、不用注册。', why: '当网盘嫌麻烦、又不想装软件时，把链接丢给对面就行了。', uselessLevel: 3, builtin: null },
+
+    /* ---------- FreeNav 双收录：最新收录 28 款（2027-01-01 补全） ---------- */
+    { id: 'tsfanyi', name: '天使翻译在线估价', url: 'https://www.tsfanyi.com/quote/', category: 'software', blurb: '输入字数就能估算翻译预算与工期；文件字数在浏览器本地统计，不用上传。', why: '报价之前先算一算，心里有底再发文件。', uselessLevel: 3, builtin: null },
+    { id: 'olenri', name: 'OLENRI', url: 'https://olenri.com/zh/', category: 'software', blurb: '帮你梳理思路、比较选择的决策效率应用：一份清晰报告 + 下一步行动。', why: '脑子乱的时候，有人替你把选项摆成一排。', uselessLevel: 3, builtin: null },
+    { id: 'textremover', name: 'TextRemover.video', url: 'https://textremover.video/', category: 'ai', blurb: '浏览器里的 AI 视频去文字工具：背景重建去掉硬字幕，保留原分辨率。', why: '字幕拿不掉？让它把字后面的画面重新画一遍。', uselessLevel: 3, builtin: null },
+    { id: 'winharbor', name: 'WinHarbor', url: 'https://winharbor.hikariserver.com/', category: 'software', blurb: '在 Linux 桌面上用 Wine 跑 Windows 应用编辑本地文件，还能把文件和打开方式存成一组快捷方式。', why: 'Linux 桌面也能用 Windows 的那个软件，文件还在原来地方。', uselessLevel: 3, builtin: null },
+    { id: 'openvfx', name: 'OpenVFX', url: 'https://openvfx.ai/', category: 'software', blurb: '开源游戏视觉特效库：数千款特效可在线预览，并生成可用的 JS / TS 代码。', why: '点开就是满屏光效，还能一键拷走代码。', uselessLevel: 3, builtin: null },
+    { id: 'proxyworkbench', name: 'Proxy Workbench', url: 'https://proxyworkbench.com/', category: 'software', blurb: '开源的免费代理与 VPN 候选检查工具：在设备上测试公开连接，按国家筛选可用候选。', why: '能不能连得上，先测一遍再说什么。', uselessLevel: 3, builtin: null },
+    { id: 'novip', name: 'NOVIP 大学生免费工具箱', url: 'https://novip.site/', category: 'software', blurb: '约 100 个大学生免费工具：证件照控 KB、PDF 合并、成绩反推、报名材料打包。', why: '报名季的证件照要压到 100KB？这里能弄。', uselessLevel: 3, builtin: null },
+    { id: 'bingocardcraft', name: 'BingoCardCraft', url: 'https://bingocardcraft.com/', category: 'software', blurb: '免费免注册的在线宾果卡生成器，可导出 Story 图、手机壁纸与可打印 PDF。', why: '做一张 2027 目标宾果，看看能不能划掉一格。', uselessLevel: 3, builtin: null },
+    { id: 'pixzoo', name: 'PixZoo', url: 'https://pixzoo.ai/', category: 'ai', blurb: 'AI 图像与视频创作工作台：多模型生图、图片编辑、视频生成，还有创意画布。', why: '把想得到的东西丢进去，过一会儿出来一张图。', uselessLevel: 3, builtin: null },
+    { id: 'batteryhub', name: 'BatteryHub', url: 'https://bigtiger12688.github.io/BatteryHub/zh/', category: 'software', blurb: 'Windows 托盘看蓝牙与 2.4GHz 无线外设电量的小工具，支持分设备提醒。', why: '鼠标键盘耳机谁没电了，一瞥就知道。', uselessLevel: 3, builtin: null },
+    { id: 'agentskills', name: 'Agent Skills', url: 'https://agent-skills.cc/', category: 'ai', blurb: 'AI Agent 技能精选市场：从 63,000+ GitHub 技能筛出约 1,000 条，另有 155 个 MCP Server。', why: '给 AI 装技能的集市，逛一圈会发现它还能干这个。', uselessLevel: 3, builtin: null },
+    { id: 'solobox', name: 'SoloBox', url: 'https://www.soloboxapp.com/', category: 'software', blurb: '端侧加密的个人数字保险箱：重要文件、账号信息加密存储，可设失联交付与定时交付。', why: '有些话，等我不在的时候再让他收到。', uselessLevel: 3, builtin: null },
+    { id: 'doview', name: 'DoView', url: 'https://github.com/DoView1/DoView-release/releases', category: 'software', blurb: '本地漫画与图片阅读器：直接打开 ZIP/CBZ/RAR/7z，条漫竖滚、日漫双页。', why: '漫画压缩包拖进去就能看，不用先解压。', uselessLevel: 3, builtin: null },
+    { id: 'goldvmmanager', name: 'Gold VM Manager', url: 'https://goldvmmanager.com/', category: 'ai', blurb: '把 Claude Code、Codex 等 AI 编码 agent 放进隔离虚拟机里跑的管理器，可多开与代理出口隔离。', why: '让 AI 在沙盒里敲代码，主机不用跟着提心吊胆。', uselessLevel: 3, builtin: null },
+    { id: 'localconvert', name: 'LocalConvert 批发报价工具', url: 'https://localconvert.wantnote.com/quote', category: 'software', blurb: '浏览器里的批发作价工具：按数量算起订量、运费、订金与尾款，可导出客户报价 PDF。', why: '小生意的报价单，不用在 Excel 里绕来绕去。', uselessLevel: 3, builtin: null },
+    { id: 'tweakydriver', name: 'Tweaky Driver', url: 'https://pctweaker.app/tweaky-driver/', category: 'software', blurb: 'Windows 驱动检查工具：先看设备与已装版本，再核对候选驱动的来源后下载。', why: '换驱动之前先认一认，别点到奇怪的地方去。', uselessLevel: 3, builtin: null },
+    { id: 'pctweaker', name: 'PC Tweaker', url: 'https://pctweaker.app/', category: 'software', blurb: 'Windows 调优工具：逐项查看启动项与电源设置的作用，改动可撤销。', why: '想让电脑轻一点，又怕一顿乱改开不了机。', uselessLevel: 3, builtin: null },
+    { id: 'anymodelbot', name: 'AnyModelBot', url: 'https://anymodel.bot/', category: 'ai', blurb: '开源桌面 AI 智能体：每个机器人有自己的模型、人设与记忆，可接入微信、飞书。', why: '给每个机器人换一套脑子，再让它们各聊各的。', uselessLevel: 3, builtin: null },
+    { id: 'baifenjiakao', name: '百分驾考 PC版', url: 'https://www.1jiakao.cn/pc/', category: 'software', blurb: 'Windows 桌面驾考题库：科目一、科目四专项练习与 100 题模拟考试。', why: '科一科四之前，先把题刷到条件反射。', uselessLevel: 3, builtin: null },
+    { id: 'sidehustlecheck', name: '精选副业', url: 'https://jingxuan-fuye.pages.dev/tools/sidehustle-check/', category: 'software', blurb: '五道题的副业方向测评：按时间、预算与能力给出三个可验证方向。', why: '想搞副业又怕被割，先拿五道题把自己筛一遍。', uselessLevel: 3, builtin: null },
+    { id: 'ipcomcc', name: 'IPCOM.CC', url: 'https://ipcom.cc/', category: 'software', blurb: 'IP 查询与检测工具：识别 VPN、代理、Tor 与机房 IP，附纯净度参考。', why: '这个 IP 到底是原生还是机房，查一下就知道了。', uselessLevel: 3, builtin: null },
+    { id: 'orkas', name: 'Orkas', url: 'https://orkas.ai/', category: 'ai', blurb: '开源（MIT）本地优先的桌面 AI 智能体团队：Commander 协调 16 个专精 Agent。', why: '一句话派下去，它认得自己该找哪个下属。', uselessLevel: 3, builtin: null },
+    { id: 'jpegtopdf', name: 'JPEG to PDF', url: 'https://jpegtopdf.org/', category: 'software', blurb: '浏览器本地 JPEG→PDF 转换：免注册、不上传，可多图合一，还能压缩 / 水印 / 加密。', why: '把照片拼成一个 PDF，不用装任何东西。', uselessLevel: 3, builtin: null },
+    { id: 'huiying', name: '绘影 HuiYing', url: 'https://screen-annotato.sooolink.cn/', category: 'software', blurb: 'Windows / macOS 的录屏、截图与实时标注工具：边录边标、滚动长截图、本地 OCR。', why: '录屏时直接圈重点，比事后剪半天省事。', uselessLevel: 3, builtin: null },
+    { id: 'akii', name: 'Akii', url: 'https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer', category: 'software', blurb: '开源的 Claude Code 插件：12 skills / 5 agents / 3 commands，做网站 SEO 审计、内容规划与链接检查。', why: '把 SEO 的活交给一个 Claude Code 插件试试。', uselessLevel: 3, builtin: null },
 
   ]
 };
