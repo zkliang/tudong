@@ -1,7 +1,7 @@
 /* 访问统计 · 百度统计 + 页头累计计数器（只数聚合访问量，不做用户画像、不用于推荐或广告定向）
    已启用：站点 ID 为 https://hole.freenav.net/ 在百度统计后台新建站点时生成。
    百度统计上报：页面访问量（PV）与「前往站点」点击事件（只记所属洞、手动/自动、外链/内置，不记站点 id）。
-   页脚计数器：Vercount（与 FreeNav 主站同款），只累加全站访问次数与访客数，从接入日起算。
+   页头计数器：Vercount（与 FreeNav 主站同款），只累加全站访问次数与访客数，从接入日起算。
    不主动上报任何个人身份信息；网页里的外链均带 noreferrer，跳转时不发送来源页地址。
    用户开启「请勿跟踪（DNT）」或「全局隐私控制（GPC）」时不加载任何第三方脚本、不写统计 Cookie。
    说明见 /privacy/；把 baiduId 清空也可完全停用。 */
@@ -34,6 +34,39 @@ window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '1ae6acf2fc4c5e43cf74268
   cs.async = true;
   cs.src = 'https://cn.vercount.one/js';
   document.head.appendChild(cs);
+
+  // 计数接口偶发超时：先读本地缓存兜底，5 秒后仍未填数则重试一次
+  function paintCount(data) {
+    if (!data) return;
+    var pv = document.getElementById('busuanzi_value_site_pv');
+    var uv = document.getElementById('busuanzi_value_site_uv');
+    if (pv && data.site_pv != null) pv.textContent = String(data.site_pv);
+    if (uv && data.site_uv != null) uv.textContent = String(data.site_uv);
+    try { localStorage.setItem('visitorCountData', JSON.stringify(data)); } catch (e) {}
+  }
+  try {
+    var cached = JSON.parse(localStorage.getItem('visitorCountData') || 'null');
+    if (cached && cached.site_pv != null) paintCount(cached);
+  } catch (e) {}
+  setTimeout(function () {
+    var pvEl = document.getElementById('busuanzi_value_site_pv');
+    if (pvEl && /^\d+$/.test(pvEl.textContent || '')) return;
+    var isNewUv = document.cookie.indexOf('vercount_uv_') < 0;
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, 6000);
+    fetch('https://events.vercount.one/api/v2/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: location.href, isNewUv: isNewUv }),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (isNewUv) {
+        try { document.cookie = 'vercount_uv_hole_freenav_net=1; path=/; max-age=31536000; samesite=lax'; } catch (e) {}
+      }
+      paintCount(res && res.data);
+    }).catch(function () {});
+  }, 5000);
 
   // hash 路由切换时补报一次 PV；首屏 PV 由 hm.js 自动上报
   // 归一成干净路径：/#/ 与 / 合并，/#/random?site=xxx 记为 /random（剥掉 query，不送站点 id）

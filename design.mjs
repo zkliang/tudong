@@ -63,7 +63,7 @@ export function headerHTML(prefix) {
       </a>
       <div class="header-tools">
         <a class="back" href="${prefix}">← 回洞口</a>
-        <span class="header-stat" title="本站累计访问量与访客数">总访问 <span id="busuanzi_value_site_pv">—</span> 次<span class="header-stat-uv"> · 访客 <span id="busuanzi_value_site_uv">—</span></span></span>
+        <span class="header-stat" title="本站累计访问量与访客数">总访问 <span id="busuanzi_value_site_pv">…</span> 次<span class="header-stat-uv"> · 访客 <span id="busuanzi_value_site_uv">…</span></span></span>
         ${themeSwitchHTML}
       </div>
     </div>
