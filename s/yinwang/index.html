@@ -50,7 +50,7 @@ img{max-width:100%;height:auto}
 .brand-mark svg{display:block}
 .header-tools{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
 .header-stat{font-size:11px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:640px){.header-stat-uv{display:none}}
+@media(max-width:640px){.header-stat-today{display:none}}
 @media(max-width:380px){.header-stat{display:none}}
 .back{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink);font-size:13px;font-weight:700;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease}
 .back:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -191,7 +191,7 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
       </a>
       <div class="header-tools">
         <a class="back" href="../../">← 回洞口</a>
-        <span class="header-stat" title="本站累计访问量与访客数">总访问 <span id="busuanzi_value_site_pv">…</span> 次<span class="header-stat-uv"> · 访客 <span id="busuanzi_value_site_uv">…</span></span></span>
+        <span class="header-stat" title="本站累计访问量与当日浏览量">总访问 <span id="busuanzi_value_site_pv">…</span> 次<span class="header-stat-today"> · 今日 <span id="stats_today_pv">…</span></span></span>
         <div class="theme-switch" role="group" aria-label="切换明暗主题">
         <button type="button" class="swatch swatch-light" data-theme-set="light" title="日间 · 默认" aria-label="日间浅色主题" aria-pressed="true"></button>
         <button type="button" class="swatch swatch-dark" data-theme-set="dark" title="深色" aria-label="夜间深色主题" aria-pressed="false"></button>

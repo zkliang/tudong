@@ -388,7 +388,7 @@ img { max-width: 100%; height: auto; }
 .header-tools { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .header-tools .theme-switch { margin-left: 0; }
 .header-stat { font-size: 11px; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
-@media (max-width: 640px) { .header-stat-uv { display: none; } }
+@media (max-width: 640px) { .header-stat-today { display: none; } }
 @media (max-width: 380px) { .header-stat { display: none; } }
 .bookmark-btn { background: var(--lime); white-space: nowrap; }
 .bookmark-pop {
