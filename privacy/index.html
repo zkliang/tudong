@@ -45,7 +45,7 @@ img{max-width:100%;height:auto}
 .brand-mark svg{display:block}
 .header-tools{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
 .header-stat{font-size:11px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:640px){.header-stat-today{display:none}}
+@media(max-width:640px){.header-stat-uv{display:none}}
 @media(max-width:380px){.header-stat{display:none}}
 .back{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:2px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--ink);font-size:13px;font-weight:700;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease}
 .back:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -186,7 +186,7 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
       </a>
       <div class="header-tools">
         <a class="back" href="../">← 回洞口</a>
-        <span class="header-stat" title="本站累计访问量与当日浏览量">总访问 <span id="busuanzi_value_site_pv">…</span> 次<span class="header-stat-today"> · 今日 <span id="stats_today_pv">…</span></span></span>
+        <span class="header-stat" title="本站累计访问量与访客数">总访问 <span id="busuanzi_value_site_pv">…</span> 次<span class="header-stat-uv"> · 访客 <span id="busuanzi_value_site_uv">…</span></span></span>
         <div class="theme-switch" role="group" aria-label="切换明暗主题">
         <button type="button" class="swatch swatch-light" data-theme-set="light" title="日间 · 默认" aria-label="日间浅色主题" aria-pressed="true"></button>
         <button type="button" class="swatch swatch-dark" data-theme-set="dark" title="深色" aria-label="夜间深色主题" aria-pressed="false"></button>
@@ -223,12 +223,12 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
       <li><code>Hm_lpvt_*</code>　最近一次访问时间</li>
     </ul>
     <p>上报的内容只有两类：页面访问量（含站内路由切换），以及点「前往」时的点击事件——只记所属的洞、手动还是自动、外链还是内置，不记站点 id，也不含你的收藏、投稿或任何身份信息。外链跳转都带 <code>noreferrer</code>，不向目标网站发送来源页地址。</p>
-    <p>页头显示的总访问次数与当日浏览量，来自百度统计开放 API 定期生成的静态 <code>stats.json</code>，与后台报表同一口径，从统计接入日起累计；页面只读取本站文件，不额外请求第三方计数服务。</p>
+    <p>页头的累计访问量与访客数由 Vercount 提供，与百度统计是两套独立计数，只从接入那天起算。它会写一个区分新老访客的 <code>vercount_uv_*</code> Cookie 和 <code>visitorCountData</code> 本地缓存，上报当前页面地址与是否新访客；不做用户画像，在下面两种关闭条件下同样不加载。</p>
 
     <h2>怎么关掉</h2>
     <ul>
-      <li>在浏览器里屏蔽 <code>hm.baidu.com</code>，或清除本站 Cookie。抽卡、收藏、投稿都不受影响。</li>
-      <li>浏览器开启「请勿跟踪（Do Not Track）」或「全局隐私控制（GPC）」时，本站不加载统计脚本，页面里没有任何第三方请求；页头只显示本站公开的聚合数字。</li>
+      <li>在浏览器里屏蔽 <code>hm.baidu.com</code>、<code>cn.vercount.one</code> 与 <code>events.vercount.one</code>，或清除本站 Cookie。抽卡、收藏、投稿都不受影响。</li>
+      <li>浏览器开启「请勿跟踪（Do Not Track）」或「全局隐私控制（GPC）」时，本站不加载统计脚本，页面里没有任何第三方请求；页头最多显示本地已有的缓存数字。</li>
       <li>站内没有账号体系，也没有需要退订的邮件。</li>
     </ul>
 
