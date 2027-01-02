@@ -147,6 +147,7 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
 /* 页脚：与首页一致 */
 .site-footer{margin-top:56px;padding:22px 0 36px;border-top:2px solid var(--ink);font-size:12px;color:var(--ink-soft)}
 .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-stat{margin-top:8px}
 .site-footer a{text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:640px){
@@ -219,10 +220,11 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
       <li><code>Hm_lpvt_*</code>　最近一次访问时间</li>
     </ul>
     <p>上报的内容只有两类：页面访问量（含站内路由切换），以及点「前往」时的点击事件——只记所属的洞、手动还是自动、外链还是内置，不记站点 id，也不含你的收藏、投稿或任何身份信息。外链跳转都带 <code>noreferrer</code>，不向目标网站发送来源页地址。</p>
+    <p>页脚的累计访问量与访客数由 Vercount 提供，与百度统计是两套独立计数，只从接入那天起算。它会写一个区分新老访客的 <code>vercount_uv_*</code> Cookie 和本地缓存，上报当前页面地址与是否新访客；不做用户画像，在下面两种关闭条件下同样不加载。</p>
 
     <h2>怎么关掉</h2>
     <ul>
-      <li>在浏览器里屏蔽 <code>hm.baidu.com</code>，或清除本站 Cookie。抽卡、收藏、投稿都不受影响。</li>
+      <li>在浏览器里屏蔽 <code>hm.baidu.com</code>、<code>cn.vercount.one</code> 与 <code>events.vercount.one</code>，或清除本站 Cookie。抽卡、收藏、投稿都不受影响。</li>
       <li>浏览器开启「请勿跟踪（Do Not Track）」或「全局隐私控制（GPC）」时，本站不加载统计脚本，页面里没有任何第三方请求。</li>
       <li>站内没有账号体系，也没有需要退订的邮件。</li>
     </ul>
@@ -233,13 +235,17 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
 
     <h2>联系</h2>
     <p>任何关于隐私的疑问、投诉或下架请求：<a href="mailto:zkl3@msn.com?subject=%E5%85%94%E6%B4%9E%20%C2%B7%20%E9%9A%90%E7%A7%81">zkl3@msn.com</a>。</p>
-    <p class="stamp">最后更新：2026-12-26</p>
+    <p class="stamp">最后更新：2027-01-02</p>
   </main>
 
 <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>✳ 兔洞 · GO 一下，带你逃出信息茧房。</span>
       <span><a href="https://freenav.net/" target="_blank" rel="noopener noreferrer">FreeNav 主站 ↗</a> · <a href="../#/disclaimer">外链声明</a> · <a href="../privacy/">隐私</a> · <a href="../sites/">全部站点</a></span>
+    </div>
+    <div class="wrap footer-stat">
+      <span id="busuanzi_container_site_pv" style="display:none">本站总访问量 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none"> | 本站访客 <span id="busuanzi_value_site_uv"></span> 人</span>
     </div>
   </footer>
   <script>(function(){var d=document.documentElement;function sync(t){d.setAttribute('data-theme',t);try{localStorage.setItem('ub:theme',t)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#10131a':'#f4f1e8';document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-set')===t))})}document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-set]');if(!b)return;sync(b.getAttribute('data-theme-set'))});sync(d.getAttribute('data-theme')||'light')})();</script>

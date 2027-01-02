@@ -1,6 +1,7 @@
-/* 访问统计 · 百度统计（只数聚合访问量，不做用户画像、不用于推荐或广告定向）
+/* 访问统计 · 百度统计 + 页脚累计计数器（只数聚合访问量，不做用户画像、不用于推荐或广告定向）
    已启用：站点 ID 为 https://hole.freenav.net/ 在百度统计后台新建站点时生成。
-   上报内容：页面访问量（PV）与「前往站点」点击事件（只记所属洞、手动/自动、外链/内置，不记站点 id）。
+   百度统计上报：页面访问量（PV）与「前往站点」点击事件（只记所属洞、手动/自动、外链/内置，不记站点 id）。
+   页脚计数器：Vercount（与 FreeNav 主站同款），只累加全站访问次数与访客数，从接入日起算。
    不主动上报任何个人身份信息；网页里的外链均带 noreferrer，跳转时不发送来源页地址。
    用户开启「请勿跟踪（DNT）」或「全局隐私控制（GPC）」时不加载任何第三方脚本、不写统计 Cookie。
    说明见 /privacy/；把 baiduId 清空也可完全停用。 */
@@ -27,6 +28,12 @@ window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '1ae6acf2fc4c5e43cf74268
   s.src = 'https://hm.baidu.com/hm.js?' + id;
   document.head.appendChild(s);
   api.enabled = true;
+
+  // 页脚累计计数器（与主站同款 Vercount）：只累加访问次数与访客数，不形成用户画像
+  var cs = document.createElement('script');
+  cs.async = true;
+  cs.src = 'https://cn.vercount.one/js';
+  document.head.appendChild(cs);
 
   // hash 路由切换时补报一次 PV；首屏 PV 由 hm.js 自动上报
   // 归一成干净路径：/#/ 与 / 合并，/#/random?site=xxx 记为 /random（剥掉 query，不送站点 id）

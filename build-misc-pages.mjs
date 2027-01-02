@@ -8,7 +8,7 @@ import { tokenCSS, themeBootJS, themeSwitchJS, staticCSS, headerHTML, footerHTML
 
 const ORIGIN = 'https://hole.freenav.net';
 const root = dirname(fileURLToPath(import.meta.url));
-const UPDATED = '2026-12-26';
+const UPDATED = '2027-01-02';
 
 const privacyBody = `
     <section class="page-head">
@@ -38,10 +38,11 @@ const privacyBody = `
       <li><code>Hm_lpvt_*</code>　最近一次访问时间</li>
     </ul>
     <p>上报的内容只有两类：页面访问量（含站内路由切换），以及点「前往」时的点击事件——只记所属的洞、手动还是自动、外链还是内置，不记站点 id，也不含你的收藏、投稿或任何身份信息。外链跳转都带 <code>noreferrer</code>，不向目标网站发送来源页地址。</p>
+    <p>页脚的累计访问量与访客数由 Vercount 提供，与百度统计是两套独立计数，只从接入那天起算。它会写一个区分新老访客的 <code>vercount_uv_*</code> Cookie 和本地缓存，上报当前页面地址与是否新访客；不做用户画像，在下面两种关闭条件下同样不加载。</p>
 
     <h2>怎么关掉</h2>
     <ul>
-      <li>在浏览器里屏蔽 <code>hm.baidu.com</code>，或清除本站 Cookie。抽卡、收藏、投稿都不受影响。</li>
+      <li>在浏览器里屏蔽 <code>hm.baidu.com</code>、<code>cn.vercount.one</code> 与 <code>events.vercount.one</code>，或清除本站 Cookie。抽卡、收藏、投稿都不受影响。</li>
       <li>浏览器开启「请勿跟踪（Do Not Track）」或「全局隐私控制（GPC）」时，本站不加载统计脚本，页面里没有任何第三方请求。</li>
       <li>站内没有账号体系，也没有需要退订的邮件。</li>
     </ul>

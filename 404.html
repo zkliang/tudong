@@ -138,6 +138,7 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
 /* 页脚：与首页一致 */
 .site-footer{margin-top:56px;padding:22px 0 36px;border-top:2px solid var(--ink);font-size:12px;color:var(--ink-soft)}
 .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-stat{margin-top:8px}
 .site-footer a{text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:640px){
@@ -200,6 +201,10 @@ body.page-404{min-height:100dvh;display:flex;flex-direction:column}
     <div class="wrap footer-inner">
       <span>✳ 兔洞 · GO 一下，带你逃出信息茧房。</span>
       <span><a href="https://freenav.net/" target="_blank" rel="noopener noreferrer">FreeNav 主站 ↗</a> · <a href="/#/disclaimer">外链声明</a> · <a href="/privacy/">隐私</a> · <a href="/sites/">全部站点</a></span>
+    </div>
+    <div class="wrap footer-stat">
+      <span id="busuanzi_container_site_pv" style="display:none">本站总访问量 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none"> | 本站访客 <span id="busuanzi_value_site_uv"></span> 人</span>
     </div>
   </footer>
   <script>(function(){var d=document.documentElement;function sync(t){d.setAttribute('data-theme',t);try{localStorage.setItem('ub:theme',t)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#10131a':'#f4f1e8';document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-set')===t))})}document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-set]');if(!b)return;sync(b.getAttribute('data-theme-set'))});sync(d.getAttribute('data-theme')||'light')})();</script>
