@@ -1,4 +1,4 @@
-/* 访问统计 · 百度统计 + 页脚累计计数器（只数聚合访问量，不做用户画像、不用于推荐或广告定向）
+/* 访问统计 · 百度统计 + 页头累计计数器（只数聚合访问量，不做用户画像、不用于推荐或广告定向）
    已启用：站点 ID 为 https://hole.freenav.net/ 在百度统计后台新建站点时生成。
    百度统计上报：页面访问量（PV）与「前往站点」点击事件（只记所属洞、手动/自动、外链/内置，不记站点 id）。
    页脚计数器：Vercount（与 FreeNav 主站同款），只累加全站访问次数与访客数，从接入日起算。
@@ -29,7 +29,7 @@ window.UB_ANALYTICS = window.UB_ANALYTICS || { baiduId: '1ae6acf2fc4c5e43cf74268
   document.head.appendChild(s);
   api.enabled = true;
 
-  // 页脚累计计数器（与主站同款 Vercount）：只累加访问次数与访客数，不形成用户画像
+  // 页头累计计数器（与主站同款 Vercount）：只累加访问次数与访客数，不形成用户画像
   var cs = document.createElement('script');
   cs.async = true;
   cs.src = 'https://cn.vercount.one/js';
